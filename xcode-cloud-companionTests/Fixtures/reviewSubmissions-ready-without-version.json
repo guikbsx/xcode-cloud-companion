@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "type": "reviewSubmissions",
+      "id": "00000000-0000-4000-c000-000000000004",
+      "attributes": {
+        "platform": null,
+        "state": "READY_FOR_REVIEW",
+        "submittedDate": null
+      },
+      "relationships": {
+        "appStoreVersionForReview": {
+          "data": null
+        },
+        "items": {
+          "data": [
+            {
+              "type": "reviewSubmissionItems",
+              "id": "ITEM-4-OTHER"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/reviewSubmissions/00000000-0000-4000-c000-000000000004"
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "reviewSubmissionItems",
+      "id": "ITEM-4-OTHER",
+      "attributes": {
+        "state": "READY_FOR_REVIEW"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/reviewSubmissions?filter%5Bapp%5D=1000000001"
+  },
+  "meta": {
+    "paging": {
+      "total": 1,
+      "limit": 20
+    }
+  }
+}

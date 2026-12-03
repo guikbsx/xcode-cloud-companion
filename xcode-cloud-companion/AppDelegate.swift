@@ -82,6 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         LegacyProFile.remove()
         startNotifications()
         startTestFlightBanners()
+        startAppStoreBanners()
         let workspaceCenter = NSWorkspace.shared.notificationCenter
         workspaceCenter.addObserver(self, selector: #selector(systemWillSleep), name: NSWorkspace.willSleepNotification, object: nil)
         workspaceCenter.addObserver(self, selector: #selector(systemDidWake), name: NSWorkspace.didWakeNotification, object: nil)
@@ -212,6 +213,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    private func startAppStoreBanners() {
+        accounts.onAppStoreRead = { [weak self] session, app, previous, reading, isFirst in
+            guard let self else { return }
+            let account = NotificationAccount(id: session.id, name: accounts.hasSeveral ? session.name : nil)
+            let notifications = notifications
+            Task { await notifications.appStoreDidRead(account: account, app: app, previous: previous, reading: reading, isFirstReadInSession: isFirst) }
+        }
+    }
+
     /// Opens what a `cumulus://` address names, in the account it belongs to: a build is looked up in every account.
     private func open(_ url: URL) {
         guard let destination = CumulusURL.destination(of: url) else { return }
@@ -226,7 +236,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                     await accounts.whenReady()
                     accounts.select(accountID)
                 }
-            case .app(let productID):
+            case .app(let productID), .appSection(let productID, _):
                 await accounts.loadCaches()
                 if let owner = accounts.sessions.first(where: { $0.buildStore.snapshot.products.contains { $0.id == productID } }) {
                     accounts.select(owner.id)

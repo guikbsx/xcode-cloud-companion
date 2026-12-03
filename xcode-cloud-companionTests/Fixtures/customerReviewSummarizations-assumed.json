@@ -1,0 +1,37 @@
+{
+  "data": [
+    {
+      "type": "customerReviewSummarizations",
+      "id": "summary-old",
+      "attributes": {
+        "text": "Reviewers like how simple the app is.",
+        "locale": "en-US",
+        "platform": "IOS",
+        "territory": "USA",
+        "createdDate": "2026-10-01T00:00:00Z"
+      }
+    },
+    {
+      "type": "customerReviewSummarizations",
+      "id": "summary-new",
+      "attributes": {
+        "text": "Reviewers like how simple the app is, and some report crashes at launch.",
+        "locale": "en-US",
+        "platform": "IOS",
+        "territory": "USA",
+        "createdDate": "2026-11-10T00:00:00Z"
+      }
+    },
+    {
+      "type": "customerReviewSummarizations",
+      "id": "summary-empty",
+      "attributes": {
+        "text": "  ",
+        "locale": "fr-FR",
+        "platform": "IOS",
+        "territory": "FRA",
+        "createdDate": "2026-11-15T00:00:00Z"
+      }
+    }
+  ]
+}

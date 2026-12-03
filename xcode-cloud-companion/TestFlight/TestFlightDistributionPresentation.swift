@@ -10,6 +10,10 @@ nonisolated enum TestFlightDistributionText {
         String(localized: "Receives every build", comment: "Under an internal TestFlight group that gets every build by itself")
     }
 
+    static var usuallyReceivesEveryBuild: String {
+        String(localized: "Usually receives every build", comment: "Under an internal TestFlight group that is meant to get every build but does not have this one yet")
+    }
+
     static var betaReviewFirst: String {
         String(localized: "Apple beta review first", comment: "Under an external TestFlight group: its testers get a build after Apple's beta review")
     }
@@ -90,9 +94,13 @@ nonisolated struct TestFlightDistributionCardModel: Sendable, Equatable {
         let badge: Badge?
         let isMember: Bool
 
+        /// A group that gets every build and has this one: nothing to add or take.
+        var isLocked: Bool { receivesEveryBuild && isMember }
+
         /// The line under the name: why the group is locked, or what an external group goes through.
         var note: String? {
-            if receivesEveryBuild { return TestFlightDistributionText.receivesEveryBuild }
+            if isLocked { return TestFlightDistributionText.receivesEveryBuild }
+            if receivesEveryBuild { return TestFlightDistributionText.usuallyReceivesEveryBuild }
             return isInternal ? nil : TestFlightDistributionText.betaReviewFirst
         }
     }

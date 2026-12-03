@@ -102,11 +102,11 @@ struct TestFlightGroupResolutionTests {
 
         let build = TestFlightFixture.build(member: [TestFlightFixture.qa, TestFlightFixture.beta])
         let question = CLITestFlightQuestion.expire(app: "Alpha", label: "1.4 (412)", build: build, groups: TestFlightFixture.groups)
-        #expect(question == "Expire Alpha 1.4 (412)? The 127 testers of Internal, QA and Beta will no longer be able to install it. An expiration can't be undone. [y/N]")
+        #expect(question == "Expire Alpha 1.4 (412)? The 124 testers of QA and Beta will no longer be able to install it. An expiration can't be undone. [y/N]")
 
         var unknownCounts = TestFlightFixture.groups
         unknownCounts[1].testerCount = nil
-        #expect(CLITestFlightQuestion.expire(app: "Alpha", label: "1.4 (412)", build: build, groups: unknownCounts).contains("The testers of Internal, QA and Beta will"))
+        #expect(CLITestFlightQuestion.expire(app: "Alpha", label: "1.4 (412)", build: build, groups: unknownCounts).contains("The testers of QA and Beta will"))
         #expect(CLITestFlightQuestion.expire(app: "Alpha", label: "1.4 (412)", build: build, groups: nil).contains("Its testers will no longer"))
 
         var inReview = build
@@ -137,7 +137,7 @@ struct TestFlightReadCommandTests {
         #expect(build["internalState"] as? String == "testing" && build["externalState"] as? String == "readyForSubmission")
         let groups = try #require(object["groups"] as? [[String: Any]])
         #expect(groups.compactMap { $0["name"] as? String } == ["Internal", "QA", "Beta", "Friends"])
-        #expect(groups.compactMap { $0["hasBuild"] as? Bool } == [true, true, false, false], "the group that receives every build always has it")
+        #expect(groups.compactMap { $0["hasBuild"] as? Bool } == [false, true, false, false], "only the groups Apple lists for the build have it, the one that is meant to get every build included")
         #expect(groups[0]["receivesEveryBuild"] as? Bool == true && groups[2]["kind"] as? String == "external" && groups[2]["testerCount"] as? Int == 120)
         #expect(meta["account"] as? String == "Personal")
     }
@@ -150,7 +150,7 @@ struct TestFlightReadCommandTests {
         let text = await run(["testflight", "Alpha#43"], environment).stdout
 
         #expect(text.contains("TestFlight") && text.contains("1.4 (412)  available, expires in 80 days"))
-        #expect(text.contains("GROUP") && text.contains("HAS BUILD") && text.contains("yes (always)"))
+        #expect(text.contains("GROUP") && text.contains("HAS BUILD") && text.contains("yes"))
     }
 
     @Test func withoutWhatTheAppWroteTheAnswerSaysSoAndDoesNotAskTheAppWhenItIsNotRunning() async throws {
@@ -196,11 +196,13 @@ struct TestFlightReadCommandTests {
 }
 
 struct TestFlightWriteCommandTests {
-    private func environment(socket path: String, terminal: Bool = false, groups: [BetaGroup]? = TestFlightFixture.groups) async throws -> CLIEnvironment {
+    private func environment(
+        socket path: String, terminal: Bool = false, groups: [BetaGroup]? = TestFlightFixture.groups, member: [BetaGroup] = [TestFlightFixture.qa]
+    ) async throws -> CLIEnvironment {
         var environment = try await CLIFixture.environment()
         environment.socketPath = path
         environment.isTerminal = terminal
-        try await TestFlightFixture.write(to: environment, groups: groups)
+        try await TestFlightFixture.write(to: environment, build: TestFlightFixture.build(member: member), groups: groups)
         return environment
     }
 
@@ -243,7 +245,7 @@ struct TestFlightWriteCommandTests {
         #expect(declined.stdout == "Nothing changed.\n" && expired.stdout == "Nothing changed.\n")
         #expect(questions.withLock { $0 } == [
             "Give Alpha 1.4 (412) to Beta (beta review first) and take it from QA? [y/N]",
-            "Expire Alpha 1.4 (412)? The 7 testers of Internal and QA will no longer be able to install it. An expiration can't be undone. [y/N]",
+            "Expire Alpha 1.4 (412)? The 4 testers of QA will no longer be able to install it. An expiration can't be undone. [y/N]",
         ])
         #expect(await service.gives.isEmpty)
         #expect(await service.expirations.isEmpty)
@@ -277,12 +279,25 @@ struct TestFlightWriteCommandTests {
         let unknown = await CumulusCLI.run(arguments: ["testflight", "give", "Alpha#43", "--group", "Nightly", "--json"], environment: environment)
         #expect(unknown.exitCode == 5 && unknown.stderr.contains("NOT_FOUND") && unknown.stderr.contains("Known group: QA (internal)"))
 
-        let fixed = await CumulusCLI.run(arguments: ["testflight", "give", "Alpha#43", "--group", "Internal", "--json"], environment: environment)
-        #expect(fixed.exitCode == 2 && fixed.stderr.contains("receives every build by itself"))
-
         let twice = await CumulusCLI.run(arguments: ["testflight", "give", "Alpha#43", "--group", "QA", "--remove", "g-qa", "--json"], environment: environment)
         #expect(twice.exitCode == 2 && twice.stderr.contains("named twice"))
         #expect(await service.gives.isEmpty)
+        await socket.stop()
+    }
+
+    @Test func aGroupThatGetsEveryBuildCanBeNamedUnlessTheBuildIsAlreadyInItAndIsTakenFrom() async throws {
+        let service = FakeIPCService()
+        let (socket, path) = try await IPCTestSocket.server(service)
+
+        let without = try await environment(socket: path)
+        let give = await CumulusCLI.run(arguments: ["testflight", "give", "Alpha#43", "--group", "Internal", "--json"], environment: without)
+        #expect(give.exitCode == 0, "Xcode Cloud builds do not enter it by themselves, so it can be asked")
+        #expect(await service.gives.first?.addGroupIDs == [TestFlightFixture.internalAll.id])
+
+        let within = try await environment(socket: path, member: [TestFlightFixture.internalAll, TestFlightFixture.qa])
+        let take = await CumulusCLI.run(arguments: ["testflight", "give", "Alpha#43", "--remove", "Internal", "--json"], environment: within)
+        #expect(take.exitCode == 2 && take.stderr.contains("receives every build by itself"))
+        #expect(await service.gives.count == 1, "nothing was sent for the refused one")
         await socket.stop()
     }
 
@@ -507,8 +522,12 @@ struct AgentTestFlightServiceTests {
         let unknown = await give(["g-nope"], on: harness)
         #expect(unknown.reason == IPCTestFlightReason.unknownGroup && unknown.names == ["Internal", "QA", "Beta", "Friends"] && unknown.written == false)
 
-        let fixed = await give(["g-all"], on: harness)
-        #expect(fixed.reason == IPCTestFlightReason.groupNotChoosable)
+        let inside = try await self.harness(build: TestFlightFixture.build(member: [TestFlightFixture.internalAll, TestFlightFixture.qa], now: moment))
+        let fixed = await inside.service.give(IPCTestFlightGiveRequest(
+            testFlightBuildID: "tf-412", removeGroupIDs: ["g-all"], accountID: inside.session.id
+        ))
+        #expect(fixed.reason == IPCTestFlightReason.groupNotChoosable && fixed.written == false)
+        #expect(inside.recorder.writes.withLock { $0.isEmpty })
 
         let build = await harness.service.give(IPCTestFlightGiveRequest(testFlightBuildID: "tf-other", addGroupIDs: ["g-beta"], accountID: harness.session.id))
         #expect(build.reason == IPCTestFlightReason.unknownBuild)

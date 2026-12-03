@@ -351,7 +351,7 @@ nonisolated struct TestFlightOutput: Equatable, Sendable, Encodable {
         var name: String
         /// `internal` or `external`.
         var kind: String
-        /// An internal group that gets every build by itself: it is neither given a build nor taken from.
+        /// An internal group meant to get every build: Xcode Cloud builds do not always enter it, so `hasBuild` says whether this one did. A build is never taken from it.
         var receivesEveryBuild: Bool
         var testerCount: Int?
         /// Whether the build is in the group.

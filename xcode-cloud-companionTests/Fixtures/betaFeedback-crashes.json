@@ -1,0 +1,65 @@
+{
+  "data": [
+    {
+      "type": "betaFeedbackCrashSubmissions",
+      "id": "CRASH-1",
+      "attributes": {
+        "comment": "Ça a planté",
+        "createdDate": "2026-10-30T18:46:26.348Z",
+        "deviceModel": "iPhone15_2",
+        "osVersion": "27.0.1"
+      },
+      "relationships": {
+        "build": {
+          "data": {
+            "type": "builds",
+            "id": "00000000-0000-4000-b000-000000000414"
+          }
+        }
+      }
+    },
+    {
+      "type": "betaFeedbackCrashSubmissions",
+      "id": "CRASH-2",
+      "attributes": {
+        "comment": null,
+        "createdDate": "2026-10-21T23:30:37.703Z",
+        "deviceModel": "Mac16_8",
+        "osVersion": "27.2"
+      },
+      "relationships": {
+        "build": {
+          "data": {
+            "type": "builds",
+            "id": "00000000-0000-4000-b000-000000000389"
+          }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "builds",
+      "id": "00000000-0000-4000-b000-000000000414",
+      "attributes": {
+        "version": "412"
+      }
+    },
+    {
+      "type": "builds",
+      "id": "00000000-0000-4000-b000-000000000389",
+      "attributes": {
+        "version": "404"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/betaFeedbackCrashSubmissions?limit=2"
+  },
+  "meta": {
+    "paging": {
+      "limit": 2,
+      "total": 31
+    }
+  }
+}

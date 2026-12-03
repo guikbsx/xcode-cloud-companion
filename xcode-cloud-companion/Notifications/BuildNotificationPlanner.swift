@@ -24,8 +24,17 @@ nonisolated struct BuildNotificationRules: Sendable, Equatable {
     var testFlightAvailable = true
     /// The build external testers are on, a week from expiring, said once.
     var testFlightExpiry = true
+    /// Off by default: a version in review is a step the developer already knows they took.
+    var appStoreInReview = false
+    var appStoreApproved = true
+    var appStoreRejected = true
+    /// A version on the App Store, and a phased release that reached everyone.
+    var appStoreLive = true
 
-    var notifiesAnything: Bool { succeeded || failed || canceled || stuck || slowdown || testFlightAvailable || testFlightExpiry }
+    var notifiesAnything: Bool {
+        succeeded || failed || canceled || stuck || slowdown || testFlightAvailable || testFlightExpiry
+            || appStoreInReview || appStoreApproved || appStoreRejected || appStoreLive
+    }
 
     func includes(_ status: BuildStatus) -> Bool {
         switch status {

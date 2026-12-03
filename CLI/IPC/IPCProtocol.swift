@@ -208,7 +208,7 @@ nonisolated enum IPCTestFlightReason {
     static let unknownBuild = "unknownBuild"
     /// A group the app does not know for this app, or two with the same name; `IPCResult.names` lists the ones it knows.
     static let unknownGroup = "unknownGroup"
-    /// An internal group that gets every build by itself is neither given nor taken.
+    /// An internal group that gets every build by itself and already has the build is not taken from.
     static let groupNotChoosable = "groupNotChoosable"
     /// The groups of the app could not be read.
     static let groupsUnreadable = "groupsUnreadable"

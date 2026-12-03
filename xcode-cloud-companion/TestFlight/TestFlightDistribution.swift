@@ -1,7 +1,7 @@
 import Foundation
 
 /// What checking and unchecking groups would change for a build: the groups to give it to, and the ones to take it from.
-/// A group that gets every build is not a choice, so it is never in either list.
+/// A group that gets every build and that Apple lists for this build is not a choice, so it is never in either list.
 nonisolated struct TestFlightDistributionPlan: Sendable, Equatable {
     var toAdd: [BetaGroup]
     var toRemove: [BetaGroup]
@@ -12,14 +12,14 @@ nonisolated struct TestFlightDistributionPlan: Sendable, Equatable {
     var addsExternalGroup: Bool { toAdd.contains { !$0.isInternal } }
 
     static func make(groups: [BetaGroup], members: Set<String>, selected: Set<String>) -> TestFlightDistributionPlan {
-        let choices = groups.filter { !$0.receivesEveryBuild }
+        let choices = groups.filter { !($0.receivesEveryBuild && members.contains($0.id)) }
         return TestFlightDistributionPlan(
             toAdd: choices.filter { selected.contains($0.id) && !members.contains($0.id) },
             toRemove: choices.filter { !selected.contains($0.id) && members.contains($0.id) }
         )
     }
 
-    /// The groups the build is in: those Apple lists for it, and the ones that get every build, which Apple does not always list.
+    /// The groups the build is in: those Apple lists for it.
     static func members(of build: TestFlightBuild, in groups: [BetaGroup]) -> Set<String> {
         build.memberGroupIDs(in: groups)
     }

@@ -1,0 +1,12 @@
+{
+  "data": [],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/customerReviews?sort=-createdDate&limit=50"
+  },
+  "meta": {
+    "paging": {
+      "limit": 50,
+      "total": 0
+    }
+  }
+}

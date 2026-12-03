@@ -13,16 +13,52 @@ struct AppOverviewView: View {
     var isTestFlightPending = false
     /// The app's TestFlight card; nil leaves it out.
     var testFlightCard: TestFlightCard.Content?
+    /// The app's TestFlight page in App Store Connect, for the feedback.
+    var testFlightLink: URL?
+    /// The revue, its history and the reviews, above everything the page already showed.
+    var review = AppPageReview.none
+    var chooseCountry: (String) -> Void = { _ in }
+    /// A block of the page that something outside asked to see (an address, a banner); `didScroll` tells it was shown.
+    var scrollTarget: DetailScrollTarget?
+    var didScroll: (DetailScrollTarget) -> Void = { _ in }
     var openSettings: () -> Void = {}
     var openWorkflow: (String) -> Void = { _ in }
     var openBuild: (String) -> Void = { _ in }
     var openReference: (AppReference) -> Void = { _ in }
+    /// The line of the reviews that a click on “See the topics” scrolls the page to.
+    @State private var watchTarget: DetailScrollTarget?
+    @State private var watchSerial = 0
 
     var body: some View {
         // Halves, not a main column and a side one: the table of workflows needs the whole width to stay a table.
-        DetailScroll(spacing: 14, sideWidth: nil, equalHeights: true) { columns in
+        DetailScroll(
+            spacing: 14, sideWidth: nil, equalHeights: true, scrollTarget: scrollTarget ?? watchTarget,
+            didScroll: { target in
+                if watchTarget == target { watchTarget = nil }
+                didScroll(target)
+            }
+        ) { columns in
             header
                 .detailPlacement(.full)
+            if review.showsBall {
+                AppBallView(model: review.ball, connectURL: review.connectURL, openWatch: showTopic)
+                    .detailPlacement(.full)
+            }
+            if let history = review.history {
+                ReviewHistoryView(model: history, connectURL: review.connectURL)
+                    .detailPlacement(.full)
+            }
+            if let reviews = review.reviews {
+                ReviewsBlockView(
+                    model: reviews, countries: review.countries, country: review.country, countryName: review.countryName,
+                    chooseCountry: chooseCountry, connectURL: review.connectURL
+                )
+                .detailPlacement(.full)
+            }
+            if !review.isEmpty {
+                sectionHeading
+                    .detailPlacement(.full)
+            }
             cycleGroup
             if columns == .two, model.bars.count > 1 {
                 chart.detailPlacement(.side)
@@ -55,11 +91,28 @@ struct AppOverviewView: View {
         .navigationTitle(model.displayName)
     }
 
+    private func showTopic(_ id: String) {
+        watchSerial += 1
+        watchTarget = DetailScrollTarget(id: id, serial: watchSerial)
+    }
+
+    /// Where what Apple's review and the reviews say ends, and what the app's builds say begins.
+    private var sectionHeading: some View {
+        Text("Xcode Cloud and TestFlight", comment: "Small heading on an app's page, above the cycle, the workflows, TestFlight, the builds and the branches")
+            .font(.system(size: 11, weight: .semibold))
+            .textCase(.uppercase)
+            .tracking(0.6)
+            .foregroundStyle(.secondary)
+            .padding(.top, 14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+
     @ViewBuilder
     private var testFlightSection: some View {
         if model.shipsToTestFlight {
             if let testFlightCard {
-                TestFlightCard(content: testFlightCard, appName: model.displayName, swatch: swatch)
+                TestFlightCard(content: testFlightCard, appName: model.displayName, swatch: swatch, connectURL: testFlightLink)
             }
         }
     }
@@ -124,10 +177,15 @@ struct AppOverviewView: View {
 
     @ViewBuilder
     private var pill: some View {
-        if let testFlight {
-            TestFlightPill(text: testFlight)
-        } else if isTestFlightPending {
-            TestFlightPill(text: "TestFlight: build 386 · 4d").skeleton(true)
+        HStack(spacing: 6) {
+            if let appStore = review.pill {
+                TestFlightPill(text: appStore)
+            }
+            if let testFlight {
+                TestFlightPill(text: testFlight)
+            } else if isTestFlightPending {
+                TestFlightPill(text: "TestFlight: build 386 · 4d").skeleton(true)
+            }
         }
     }
 

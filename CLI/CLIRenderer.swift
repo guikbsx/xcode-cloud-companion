@@ -132,7 +132,7 @@ nonisolated struct CLIRenderer: Sendable {
             table.rows = groups.map { group in
                 [
                     group.name, group.kind, group.testerCount.map(String.init) ?? "-",
-                    group.hasBuild ? (group.receivesEveryBuild ? "yes (always)" : "yes") : "-",
+                    group.hasBuild ? "yes" : "-",
                 ]
             }
             sections.append(groups.isEmpty ? "No group.\n" : table.render(width: width))

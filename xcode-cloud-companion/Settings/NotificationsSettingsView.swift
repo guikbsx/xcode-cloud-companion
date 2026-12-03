@@ -99,6 +99,33 @@ struct NotificationsSettingsView: View {
                 }
             }
             Section {
+                Toggle(isOn: $preferences.builds.appStoreInReview) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("A version is in review")
+                        Text("Said once, when Apple starts reviewing it.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Toggle("A version is approved", isOn: $preferences.builds.appStoreApproved)
+                Toggle("A version is rejected", isOn: $preferences.builds.appStoreRejected)
+                Toggle(isOn: $preferences.builds.appStoreLive) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("A version is live for everyone")
+                        Text("When it reaches the App Store, and when its phased release ends.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            } header: {
+                Text("App Store")
+            } footer: {
+                Text("Said once for each step of a version, when Cumulus sees it change: a rejection already in the past is never announced. These events are not sent to a webhook.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Section {
                 Toggle("\(UsageFormat.percent(0.75)) of the plan used", isOn: $preferences.usage.threshold75)
                 Toggle("\(UsageFormat.percent(0.9)) of the plan used", isOn: $preferences.usage.threshold90)
                 Toggle(isOn: $preferences.usage.pace) {

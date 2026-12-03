@@ -18,6 +18,10 @@ final class NotificationPreferences {
             defaults.set(builds.slowdown, forKey: Keys.slowdown)
             defaults.set(builds.testFlightAvailable, forKey: Keys.testFlightAvailable)
             defaults.set(builds.testFlightExpiry, forKey: Keys.testFlightExpiry)
+            defaults.set(builds.appStoreInReview, forKey: Keys.appStoreInReview)
+            defaults.set(builds.appStoreApproved, forKey: Keys.appStoreApproved)
+            defaults.set(builds.appStoreRejected, forKey: Keys.appStoreRejected)
+            defaults.set(builds.appStoreLive, forKey: Keys.appStoreLive)
         }
     }
 
@@ -47,6 +51,10 @@ final class NotificationPreferences {
         builds.slowdown = defaults.object(forKey: Keys.slowdown) as? Bool ?? builds.slowdown
         builds.testFlightAvailable = defaults.object(forKey: Keys.testFlightAvailable) as? Bool ?? builds.testFlightAvailable
         builds.testFlightExpiry = defaults.object(forKey: Keys.testFlightExpiry) as? Bool ?? builds.testFlightExpiry
+        builds.appStoreInReview = defaults.object(forKey: Keys.appStoreInReview) as? Bool ?? builds.appStoreInReview
+        builds.appStoreApproved = defaults.object(forKey: Keys.appStoreApproved) as? Bool ?? builds.appStoreApproved
+        builds.appStoreRejected = defaults.object(forKey: Keys.appStoreRejected) as? Bool ?? builds.appStoreRejected
+        builds.appStoreLive = defaults.object(forKey: Keys.appStoreLive) as? Bool ?? builds.appStoreLive
         self.builds = builds
         var usage = UsageAlertRules()
         usage.threshold75 = defaults.object(forKey: Keys.threshold75) as? Bool ?? usage.threshold75
@@ -79,6 +87,10 @@ final class NotificationPreferences {
         static let slowdown = "notifications.builds.slowdown"
         static let testFlightAvailable = "notifications.testFlight.available"
         static let testFlightExpiry = "notifications.testFlight.expiry"
+        static let appStoreInReview = "notifications.appStore.inReview"
+        static let appStoreApproved = "notifications.appStore.approved"
+        static let appStoreRejected = "notifications.appStore.rejected"
+        static let appStoreLive = "notifications.appStore.live"
         static let threshold75 = "notifications.usage.threshold75"
         static let threshold90 = "notifications.usage.threshold90"
         static let pace = "notifications.usage.pace"

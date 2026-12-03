@@ -12,6 +12,17 @@
         }
       }
     },
+    "%@ is **not on the App Store** of this country." : {
+      "comment" : "Headline of an app’s ratings when the app is not sold in the country chosen for its rating. The placeholder is the app’s name. Put the words for “not on the App Store” between the double asterisks, which are not shown.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’est **pas sur l’App Store** de ce pays."
+          }
+        }
+      }
+    },
     "%lld builds running" : {
       "localizations" : {
         "en" : {
@@ -114,6 +125,17 @@
         }
       }
     },
+    "Cumulus has tracked the rating **since %@**." : {
+      "comment" : "Headline of an app’s ratings while Cumulus has fewer than a week of daily samples. The placeholder is a date such as “Nov 18”. Put the words for “since” and the date between the double asterisks, which are not shown.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cumulus relève la note **depuis le %@**."
+          }
+        }
+      }
+    },
     "ends ~%@" : {
       "comment" : "When a running build should end, in a few words: “ends ~2:49 PM”. It goes under a ring and in a legend.",
       "localizations" : {
@@ -147,12 +169,34 @@
         }
       }
     },
+    "No one has **rated** %@ yet." : {
+      "comment" : "Headline of an app’s ratings when the store gives no rating yet. The placeholder is the app’s name. Put the word for “rated” between the double asterisks, which are not shown.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personne n’a encore **noté** %@."
+          }
+        }
+      }
+    },
     "Only the first %lld tests were read: Apple lists more for this build." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seuls les %lld premiers tests ont été lus : Apple en liste davantage pour ce build."
+          }
+        }
+      }
+    },
+    "Read every day by Cumulus since %@." : {
+      "comment" : "Line under an app’s rating figures: the average is not Apple’s history but Cumulus’s own daily samples. The placeholder is a date such as “Nov 18”.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relevé chaque jour par Cumulus depuis le %@."
           }
         }
       }
@@ -175,6 +219,61 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "depuis %@"
+          }
+        }
+      }
+    },
+    "The rating **dropped** after version %@." : {
+      "comment" : "Headline of an app’s ratings when the average fell after a version came out. The placeholder is the version, such as “1.3.1”. Put the word for “dropped” between the double asterisks, which are not shown.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La note a **baissé** après la %@."
+          }
+        }
+      }
+    },
+    "The rating has **dropped** since %@." : {
+      "comment" : "Headline of an app’s ratings when the average fell since Cumulus began taking samples, with no version to name. The placeholder is a date such as “Nov 18”. Put the word for “dropped” between the double asterisks, which are not shown.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La note a **baissé** depuis le %@."
+          }
+        }
+      }
+    },
+    "The rating has **gone up** since %@." : {
+      "comment" : "Headline of an app’s ratings when the average rose since Cumulus began taking samples, with no version to name. The placeholder is a date such as “Nov 18”. Put the words for “gone up” between the double asterisks, which are not shown.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La note **remonte** depuis le %@."
+          }
+        }
+      }
+    },
+    "The rating has **gone up** since version %@." : {
+      "comment" : "Headline of an app’s ratings when the average rose after a version came out. The placeholder is the version, such as “1.4”. Put the words for “gone up” between the double asterisks, which are not shown.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La note **remonte** depuis la %@."
+          }
+        }
+      }
+    },
+    "The rating is **steady**." : {
+      "comment" : "Headline of an app’s ratings when the average has hardly moved. Put the word for “steady” between the double asterisks, which are not shown.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La note est **stable**."
           }
         }
       }
@@ -9996,7 +10095,7 @@
       }
     },
     "Receives every build" : {
-      "comment" : "Under an internal TestFlight group that gets every build by itself",
+      "comment" : "Under an internal TestFlight group that has this build and gets every build",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -10337,17 +10436,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Builds en cours"
-          }
-        }
-      }
-    },
-    "Runs on this Mac: nothing about your builds leaves it. The summary may be wrong." : {
-      "comment" : "Caption of the Apple Intelligence setting in Settings",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fonctionne sur ce Mac : rien de vos builds n'en sort. Le résumé peut contenir des erreurs."
           }
         }
       }
@@ -11378,16 +11466,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suggérés sur ce Mac par Apple Intelligence · peuvent contenir des erreurs, une cause peut manquer"
-          }
-        }
-      }
-    },
-    "Summarize failed builds with Apple Intelligence" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Résumer les builds en échec avec Apple Intelligence"
           }
         }
       }
@@ -12915,6 +12993,17 @@
         }
       }
     },
+    "Usually receives every build" : {
+      "comment" : "Under an internal TestFlight group that is meant to get every build but does not have this one yet",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reçoit en principe tous les builds"
+          }
+        }
+      }
+    },
     "Usually, %@ finishes in %@." : {
       "comment" : "Under a build that runs long. The placeholders are the workflow’s name and its usual duration.",
       "localizations" : {
@@ -13445,6 +13534,2107 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom"
+          }
+        }
+      }
+    },
+    "Build %@ crashes less than %@: %lld crashes per 100 sessions, versus %@." : {
+      "comment" : "Headline of the TestFlight card. The first two placeholders are build numbers, the third is the newer build's crashes for 100 sessions, the last the older build's",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Build %@ crashes less than %@: %lld crash per 100 sessions, versus %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Build %@ crashes less than %@: %lld crashes per 100 sessions, versus %@."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Le build %@ plante moins que le %@ : %lld plantage pour 100 sessions, contre %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Le build %@ plante moins que le %@ : %lld plantages pour 100 sessions, contre %@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Build %@ crashes more than %@: %lld crashes per 100 sessions, versus %@." : {
+      "comment" : "Headline of the TestFlight card, when the newer build crashes more. Placeholders as in the sentence that says it crashes less",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Build %@ crashes more than %@: %lld crash per 100 sessions, versus %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Build %@ crashes more than %@: %lld crashes per 100 sessions, versus %@."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Le build %@ plante plus que le %@ : %lld plantage pour 100 sessions, contre %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Le build %@ plante plus que le %@ : %lld plantages pour 100 sessions, contre %@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld testers installed build %@." : {
+      "comment" : "Headline of the TestFlight card when there is nothing to compare: the first placeholder is a number of installs, the second a build number",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld tester installed build %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld testers installed build %@."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld testeur a installé le build %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld testeurs ont installé le build %@."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld invited, none installed yet" : {
+      "comment" : "Usage of a TestFlight build that testers were invited to but nobody installed. The placeholder is a number of invitations",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld invité(s) : aucune installation pour l’instant"
+          }
+        }
+      }
+    },
+    "%lld installs" : {
+      "comment" : "Usage of a TestFlight build: how many times it was installed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld install"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld installs"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld installation"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld installations"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld sessions" : {
+      "comment" : "Usage of a TestFlight build: how many times testers opened it",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sessions"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld session"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld sessions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld crashes" : {
+      "comment" : "Usage of a TestFlight build: how many times it crashed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld crash"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld crashes"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plantage"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plantages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld feedback" : {
+      "comment" : "Usage of a TestFlight build: how many pieces of feedback testers sent, such as “3 feedback”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld retour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld retours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "build %@" : {
+      "comment" : "Beside a piece of tester feedback: the build number it is about",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "build %@"
+          }
+        }
+      }
+    },
+    "Screenshot sent with no comment" : {
+      "comment" : "Tester feedback with a screenshot and no text",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capture envoyée sans commentaire"
+          }
+        }
+      }
+    },
+    "Crash report sent with no comment" : {
+      "comment" : "Tester feedback that is a crash report with no text",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapport de plantage envoyé sans commentaire"
+          }
+        }
+      }
+    },
+    "Screenshot feedback" : {
+      "comment" : "Said by VoiceOver before a piece of tester feedback that has a screenshot",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour avec capture d’écran"
+          }
+        }
+      }
+    },
+    "Crash feedback" : {
+      "comment" : "Said by VoiceOver before a piece of tester feedback that is a crash report",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour de plantage"
+          }
+        }
+      }
+    },
+    "Figures read from Apple, per build." : {
+      "comment" : "Under the TestFlight card, once builds have usage figures",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiffres lus chez Apple, par build."
+          }
+        }
+      }
+    },
+    "Latest feedback" : {
+      "comment" : "Title of the group of the latest tester feedback on an app's TestFlight card",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derniers retours"
+          }
+        }
+      }
+    },
+    "yesterday %@" : {
+      "comment" : "A time of yesterday, such as “yesterday 18:40”. The placeholder is a time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hier %@"
+          }
+        }
+      }
+    },
+    "**%lld things** need you." : {
+      "comment" : "Title of an app's page when things wait for the developer. The placeholder is a number. Put the number and the word for “things” between the double asterisks, which are not shown. “1 thing needs you.”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "**%lld thing** needs you."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "**%lld things** need you."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "**%lld chose** t’attend."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "**%lld choses** t’attendent."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Nothing is waiting for you. Apple has **%lld things** in hand." : {
+      "comment" : "Title of an app's page when nothing waits for the developer and Apple holds some things (reviews, a phased release). The placeholder is a number. Put the number and the word for “things” between the double asterisks, which are not shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nothing is waiting for you. Apple has **%lld thing** in hand."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nothing is waiting for you. Apple has **%lld things** in hand."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rien ne t’attend. Apple a **%lld chose** entre les mains."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Rien ne t’attend. Apple a **%lld choses** entre les mains."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Nothing is waiting for you or at Apple." : {
+      "comment" : "Title of an app's page when no version is moving through the App Store and nothing waits for the developer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien ne t’attend, ni chez Apple."
+          }
+        }
+      }
+    },
+    "%@ is waiting for review." : {
+      "comment" : "A version submitted to App Review that has not started. The placeholder is a version such as “1.4 (412)”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ attend sa revue."
+          }
+        }
+      }
+    },
+    "%@ is in review." : {
+      "comment" : "A version being reviewed by Apple. The placeholder is a version such as “1.4 (412)”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est en revue."
+          }
+        }
+      }
+    },
+    "%@ is being processed for the App Store." : {
+      "comment" : "A version approved by Apple and on its way to the App Store. The placeholder is a version such as “1.4 (412)”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est en cours de traitement pour l’App Store."
+          }
+        }
+      }
+    },
+    "In-app event “%@” is waiting for review." : {
+      "comment" : "An in-app event submitted to App Review. The placeholder is the event's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’événement in-app « %@ » attend sa revue."
+          }
+        }
+      }
+    },
+    "A custom product page is waiting for review." : {
+      "comment" : "A custom product page submitted to App Review",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une page produit personnalisée attend sa revue."
+          }
+        }
+      }
+    },
+    "A product page test is waiting for review." : {
+      "comment" : "A product page optimization test submitted to App Review",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un test de page produit attend sa revue."
+          }
+        }
+      }
+    },
+    "%lld other items are waiting for review." : {
+      "comment" : "Items of a submission that Cumulus cannot name, such as in-app purchases, waiting for App Review. The placeholder is a number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld other item is waiting for review."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld other items are waiting for review."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld autre élément attend sa revue."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld autres éléments attendent leur revue."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@ is reaching %@ of users." : {
+      "comment" : "A phased release in progress. The first placeholder is a version such as “1.3.2”, the second a percentage such as “20%”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La %@ arrive chez %@ des utilisateurs."
+          }
+        }
+      }
+    },
+    "The %@ phased release is under way." : {
+      "comment" : "A phased release in progress whose day is not known. The placeholder is a version such as “1.3.2”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le déploiement progressif de la %@ est en cours."
+          }
+        }
+      }
+    },
+    "The %@ phased release is paused." : {
+      "comment" : "A phased release that was paused. The placeholder is a version such as “1.3.2”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le déploiement progressif de la %@ est en pause."
+          }
+        }
+      }
+    },
+    "%@ was rejected." : {
+      "comment" : "A version refused by App Review. The placeholder is a version such as “1.3.1”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La %@ a été refusée."
+          }
+        }
+      }
+    },
+    "%@ is ready to publish." : {
+      "comment" : "A version approved by Apple that waits for the developer to release it. The placeholder is a version such as “1.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La %@ est prête à publier."
+          }
+        }
+      }
+    },
+    "%@ has not been sent for review yet." : {
+      "comment" : "A version in preparation that already has a build. The placeholder is a version such as “1.5”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La %@ n’est pas encore envoyée en revue."
+          }
+        }
+      }
+    },
+    "Nothing to do." : {
+      "comment" : "In the “For you” column of an app's page when nothing waits for the developer",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à faire."
+          }
+        }
+      }
+    },
+    "The next thing for you: publish %@, it is set to manual release." : {
+      "comment" : "Under “Nothing to do.”: the next thing the developer will have to do. The placeholder is a version such as “1.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La prochaine chose qui t’attendra : publier la %@, elle est en publication manuelle."
+          }
+        }
+      }
+    },
+    "Nothing is in Apple’s hands." : {
+      "comment" : "In the “At Apple” column of an app's page when nothing is being reviewed or rolled out",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’est entre les mains d’Apple."
+          }
+        }
+      }
+    },
+    "Sent %@." : {
+      "comment" : "When a version was sent to App Review, from Apple's own date. The placeholder is a time such as “yesterday 18:40”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyée %@."
+          }
+        }
+      }
+    },
+    "Submitted %@." : {
+      "comment" : "When an item (an event, a product page) was sent to App Review, from Apple's own date. The placeholder is a time such as “yesterday 18:40”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyé %@."
+          }
+        }
+      }
+    },
+    "Sent with %@." : {
+      "comment" : "An item was sent to App Review in the same submission as a version. The placeholder is a version such as “1.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyé avec la %@."
+          }
+        }
+      }
+    },
+    "Sent %@, in review since %@ (seen by Cumulus)." : {
+      "comment" : "Proof under a version in review: Apple's send date, then the time at which Cumulus saw the review start. The placeholders are times such as “yesterday 18:40” and “09:05”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyée %@, en revue depuis %@ (vu par Cumulus)."
+          }
+        }
+      }
+    },
+    "In review since %@ (seen by Cumulus)." : {
+      "comment" : "Proof under a version in review: the time at which Cumulus saw the review start.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En revue depuis %@ (vu par Cumulus)."
+          }
+        }
+      }
+    },
+    "Waiting since %@ (seen by Cumulus)." : {
+      "comment" : "Proof under a version that waits for review: the time at which Cumulus saw it waiting.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente depuis %@ (vu par Cumulus)."
+          }
+        }
+      }
+    },
+    "Approved %@ (seen by Cumulus)." : {
+      "comment" : "Proof under an approved version: the time at which Cumulus saw it approved. The placeholder is a time such as “yesterday 16:20”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approuvée %@ (vu par Cumulus)."
+          }
+        }
+      }
+    },
+    "Rejected %@ (seen by Cumulus)." : {
+      "comment" : "Proof under a refused version: the time at which Cumulus saw the refusal. The placeholder is a time such as “yesterday 10:12”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refusée %@ (vu par Cumulus)."
+          }
+        }
+      }
+    },
+    "Build %@ is attached." : {
+      "comment" : "Proof under a version in preparation: the number of the build it already has.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le build %@ est attaché."
+          }
+        }
+      }
+    },
+    "Phased release, day %lld of 7." : {
+      "comment" : "Proof under a phased release: the day it is at, out of seven.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déploiement progressif, jour %lld sur 7."
+          }
+        }
+      }
+    },
+    "Phased release, day %lld of 7 · started %@" : {
+      "comment" : "Proof under a phased release: the day it is at, out of seven, and its start date such as “Nov 14”. Keep the middle dot.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déploiement progressif, jour %lld sur 7 · commencé le %@"
+          }
+        }
+      }
+    },
+    "Phased release started %@." : {
+      "comment" : "Proof under a phased release whose day is not known: its start date such as “Nov 14”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déploiement progressif commencé le %@."
+          }
+        }
+      }
+    },
+    "Paused at day %lld of 7 (%@)." : {
+      "comment" : "Proof under a paused phased release: the day it stopped at, and the share of users it reached.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause au jour %lld sur 7 (%@)."
+          }
+        }
+      }
+    },
+    "Paused at day %lld of 7 (%@) · started %@" : {
+      "comment" : "Proof under a paused phased release: the day it stopped at, the share of users it reached and its start date such as “Nov 14”. Keep the middle dot.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause au jour %lld sur 7 (%@) · commencé le %@"
+          }
+        }
+      }
+    },
+    "Longer than usual (~%@)." : {
+      "comment" : "Proof under something that takes longer than Apple usually does. The placeholder is the usual length, such as “1 hr, 30 min”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus long que d’habitude (~%@)."
+          }
+        }
+      }
+    },
+    "Usually ~%@ of review; this one is within the norm." : {
+      "comment" : "Under a version in review: the usual length of a review, and that this one is not longer. The placeholder is a length such as “1 hr, 30 min”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’habitude ~%@ de revue ; celle-ci est dans la norme."
+          }
+        }
+      }
+    },
+    "Usually ~%@ of review; this one has already run %@× longer." : {
+      "comment" : "Under a version in review: the usual length of a review, and how many times longer this one already is. The second placeholder is a number such as “2”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D’habitude ~%@ de revue ; celle-ci dure déjà %@× plus."
+          }
+        }
+      }
+    },
+    "end ~%@" : {
+      "comment" : "Probable end of a wait or a review, at the right of a line. The placeholder is a time such as “11:30”. Keep the tilde.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fin ~%@"
+          }
+        }
+      }
+    },
+    "Estimated end around %@." : {
+      "comment" : "Said by VoiceOver for the probable end of a wait or a review. The placeholder is a time such as “11:30”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fin estimée vers %@."
+          }
+        }
+      }
+    },
+    "For %@ so far." : {
+      "comment" : "Said by VoiceOver for how long a wait or a review has lasted. The placeholder is a length such as “2 hr, 14 min”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depuis %@."
+          }
+        }
+      }
+    },
+    "%@ by %@" : {
+      "comment" : "When a phased release reaches everyone, at the right of a line. The placeholders are “100%” and a date such as “Nov 21”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ le %@"
+          }
+        }
+      }
+    },
+    "your last %lld reviews · here for %@" : {
+      "comment" : "Under the bar of the usual length of a review: how many past reviews it rests on, and how long this one has lasted. Keep the middle dot.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tes %lld dernières revues · ici depuis %@"
+          }
+        }
+      }
+    },
+    "your last %lld waits · here for %@" : {
+      "comment" : "Under the bar of the usual wait before a review: how many past waits it rests on, and how long this one has lasted. Keep the middle dot.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tes %lld dernières attentes · ici depuis %@"
+          }
+        }
+      }
+    },
+    "%lld reviews" : {
+      "comment" : "A number of written reviews, such as “7 reviews”",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld review"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reviews"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld avis"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld avis"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Worth watching: a new topic in the reviews, “%@” (%@, %@ out of 5 on average)." : {
+      "comment" : "Under the two columns of an app's page: a topic that appeared in the reviews since the last version and is rated low. The placeholders are the topic, a number of reviews such as “7 reviews” and an average rating such as “2.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À surveiller : un nouveau sujet dans les avis, « %@ » (%@, %@ sur 5 en moyenne)."
+          }
+        }
+      }
+    },
+    "Times noted by Cumulus when it sees a state change · Apple only dates the submission · forecasts from your last %lld reviews." : {
+      "comment" : "Grey note under the two columns of an app's page. Keep the middle dots. The placeholder is a number of reviews.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heures notées par Cumulus quand il voit l’état changer · Apple ne date que l’envoi · prévisions d’après tes %lld dernières revues."
+          }
+        }
+      }
+    },
+    "For you" : {
+      "comment" : "Heading of the column of an app's page that lists what waits for the developer. Shown in capitals.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À toi"
+          }
+        }
+      }
+    },
+    "At Apple" : {
+      "comment" : "Heading of the column of an app's page that lists what is in Apple's hands. Shown in capitals.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chez Apple"
+          }
+        }
+      }
+    },
+    "See the topics" : {
+      "comment" : "Button under the “worth watching” line of an app's page: scrolls to the topics of the reviews",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir les sujets"
+          }
+        }
+      }
+    },
+    "This key cannot read the App Store state." : {
+      "comment" : "Said once in place of the two columns of an app's page when Apple answered 403",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette clé ne peut pas lire l’état App Store."
+          }
+        }
+      }
+    },
+    "Reading the App Store…" : {
+      "comment" : "Said by VoiceOver while the first reading of an app's App Store state goes on",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture de l’App Store…"
+          }
+        }
+      }
+    },
+    "Your reviews last **~%@** and wait ~%@." : {
+      "comment" : "Sentence of the history of reviews. The first placeholder is how long a review lasts, such as “1 hr, 30 min”, the second how long it waits before starting. Put the first figure between the double asterisks, which are not shown. Keep the tildes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes revues durent **~%@** et attendent ~%@."
+          }
+        }
+      }
+    },
+    "Your reviews last **~%@**." : {
+      "comment" : "Sentence of the history of reviews when only the length of a review is known. The placeholder is a length such as “1 hr, 30 min”. Put the figure between the double asterisks, which are not shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes revues durent **~%@**."
+          }
+        }
+      }
+    },
+    "Your reviews wait **~%@** before they start." : {
+      "comment" : "Sentence of the history of reviews when only the wait before a review is known. The placeholder is a length such as “6 hr”. Put the figure between the double asterisks, which are not shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tes revues attendent **~%@** avant de commencer."
+          }
+        }
+      }
+    },
+    "Last rejection: %@, on %@." : {
+      "comment" : "Second sentence of the history of reviews: the last refusal Cumulus saw. The first placeholder is a version such as “1.3.1”, the second a date such as “Oct 28”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernier refus : la %@, le %@."
+          }
+        }
+      }
+    },
+    "No rejection seen by Cumulus." : {
+      "comment" : "Second sentence of the history of reviews when Cumulus never saw App Review refuse a version. Apple does not keep past refusals, so this says only what Cumulus saw.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun refus vu par Cumulus."
+          }
+        }
+      }
+    },
+    "Cumulus has measured your reviews since %@. Seen so far: %lld." : {
+      "comment" : "Sentence of the history of reviews while fewer than three reviews were measured. The first placeholder is a date such as “Nov 18”, the second a number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cumulus mesure tes revues depuis le %@. Vues jusqu’ici : %lld."
+          }
+        }
+      }
+    },
+    "Cumulus has not seen a review yet." : {
+      "comment" : "Sentence of the history of reviews when the submissions are known but Cumulus saw none go through the review",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cumulus n’a pas encore vu de revue."
+          }
+        }
+      }
+    },
+    "Times noted by Cumulus · Apple only dates the submission · approximate." : {
+      "comment" : "Grey note under the history of reviews. Keep the middle dots.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durées notées par Cumulus · Apple ne date que l’envoi · approximatives."
+          }
+        }
+      }
+    },
+    "not seen" : {
+      "comment" : "Under an empty bar of the history of reviews: Cumulus was not watching during that part of the trip. Very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non vu"
+          }
+        }
+      }
+    },
+    "approved" : {
+      "comment" : "Outcome of a review in the history of reviews. Very short, lower case.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "approuvée"
+          }
+        }
+      }
+    },
+    "refused" : {
+      "comment" : "Outcome of a review in the history of reviews: App Review turned the version down. Very short, lower case.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "refusée"
+          }
+        }
+      }
+    },
+    "sent on %@" : {
+      "comment" : "Said by VoiceOver for a submission of the history of reviews. The placeholder is a date such as “October 28”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "envoyée le %@"
+          }
+        }
+      }
+    },
+    "about %@ of waiting" : {
+      "comment" : "Said by VoiceOver for how long a submission waited before its review started. The placeholder is a length.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "environ %@ d’attente"
+          }
+        }
+      }
+    },
+    "about %@ of review" : {
+      "comment" : "Said by VoiceOver for how long a review lasted. The placeholder is a length.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "environ %@ de revue"
+          }
+        }
+      }
+    },
+    "Wait" : {
+      "comment" : "Key of the history of reviews: the grey bar, from the submission to the start of the review",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attente"
+          }
+        }
+      }
+    },
+    "Review" : {
+      "comment" : "Key of the history of reviews: the blue bar, the review itself",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revue"
+          }
+        }
+      }
+    },
+    "Median" : {
+      "comment" : "Key of the history of reviews: the thin mark on each track",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Médiane"
+          }
+        }
+      }
+    },
+    "%lld ratings" : {
+      "comment" : "Number of ratings of an app, such as “312 ratings”. The placeholder is a number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rating"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ratings"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld note"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld notes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld reviews since" : {
+      "comment" : "Under a version's pill: how many reviews were written since it came out, such as “27 reviews since”. The placeholder is a number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld review since"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reviews since"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld avis depuis"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld avis depuis"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld stars" : {
+      "comment" : "Said by VoiceOver for the rating of a review, such as “4 stars”. The placeholder is a number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld star"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld stars"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld étoile"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld étoiles"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "comment" : "A length of time such as “10 days”. The placeholder is a number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld weeks" : {
+      "comment" : "A length of time such as “3 weeks”. The placeholder is a number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld week"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weeks"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld semaine"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld semaines"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld months" : {
+      "comment" : "A length of time such as “4 months”. The placeholder is a number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld month"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld months"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld mois"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld mois"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "**Complaints about “%@” have stopped.**" : {
+      "comment" : "Second half of the headline of an app's reviews, after a sentence about the rating going up. The placeholder is the name of a topic of the reviews, such as “iPad”. Keep the double asterisks around the whole sentence, they are not shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Les plaintes sur « %@ » ont cessé.**"
+          }
+        }
+      }
+    },
+    "**Complaints about “%@” are new.**" : {
+      "comment" : "Second half of the headline of an app's reviews, when a topic of low-rated reviews appeared with the latest version. The placeholder is the name of a topic, such as “iCloud sync”. Keep the double asterisks around the whole sentence, they are not shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "**Les plaintes sur « %@ » sont nouvelles.**"
+          }
+        }
+      }
+    },
+    "%@: %@ from %@" : {
+      "comment" : "Line under the headline of an app's reviews. The first placeholder is the country the rating is read in, the second the average out of 5, the third the number of ratings such as “312 ratings”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ : %@ sur %@"
+          }
+        }
+      }
+    },
+    "%@ over %@" : {
+      "comment" : "End of the line under the headline of an app's reviews: how much the average moved and over how long, such as “+0.12 over 3 weeks”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ en %@"
+          }
+        }
+      }
+    },
+    "rating up %@" : {
+      "comment" : "Said by VoiceOver for a version's pill: the average went up by this much.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "note en hausse de %@"
+          }
+        }
+      }
+    },
+    "rating down %@" : {
+      "comment" : "Said by VoiceOver for a version's pill: the average went down by this much.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "note en baisse de %@"
+          }
+        }
+      }
+    },
+    "rating unchanged" : {
+      "comment" : "Said by VoiceOver for a version's pill: the average hardly moved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "note inchangée"
+          }
+        }
+      }
+    },
+    "What people say" : {
+      "comment" : "Small title above the topics of an app's reviews.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce que disent les gens"
+          }
+        }
+      }
+    },
+    "Latest reviews" : {
+      "comment" : "Small title above the most recent written reviews of an app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derniers avis"
+          }
+        }
+      }
+    },
+    "Grouped on this Mac by Apple Intelligence · may contain errors" : {
+      "comment" : "Note under the topics of an app's reviews: the grouping is written on the Mac by the on-device model and can be wrong.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regroupé sur ce Mac par Apple Intelligence · peut contenir des erreurs"
+          }
+        }
+      }
+    },
+    "new since %@" : {
+      "comment" : "Trend of a topic of reviews: none of its reviews is older than the latest version. The placeholder is the version, such as “1.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nouveau depuis la %@"
+          }
+        }
+      }
+    },
+    "none since %@" : {
+      "comment" : "Trend of a topic of reviews: all of its reviews are older than the latest version. The placeholder is the version, such as “1.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "plus aucun depuis la %@"
+          }
+        }
+      }
+    },
+    "average rating %@" : {
+      "comment" : "Said by VoiceOver for a topic of reviews, such as “average rating 3.4”. The placeholder is the average out of 5.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "note moyenne %@"
+          }
+        }
+      }
+    },
+    "No written reviews yet (%@)." : {
+      "comment" : "Shown under an app's rating when nobody wrote a review in the country chosen. The placeholder is the country's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore d’avis écrit (%@)."
+          }
+        }
+      }
+    },
+    "Reply in App Store Connect" : {
+      "comment" : "Link under the reviews of a topic: replies are written in App Store Connect.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Répondre dans App Store Connect"
+          }
+        }
+      }
+    },
+    "Apple’s summary" : {
+      "comment" : "Small title above the summary of an app's reviews that Apple writes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résumé d’Apple"
+          }
+        }
+      }
+    },
+    "Country" : {
+      "comment" : "Name of the menu that picks the country an app's rating is read in",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pays"
+          }
+        }
+      }
+    },
+    "Country of the rating" : {
+      "comment" : "Said by VoiceOver for the menu that picks the country an app's rating is read in",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pays de la note"
+          }
+        }
+      }
+    },
+    "Summarize with Apple Intelligence (failed builds, reviews)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Résumer avec Apple Intelligence (builds en échec, avis)"
+          }
+        }
+      }
+    },
+    "Runs on this Mac: nothing about your builds or reviews leaves it. The summary may be wrong." : {
+      "comment" : "Caption of the Apple Intelligence setting in Settings",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctionne sur ce Mac : rien de vos builds ni de vos avis n'en sort. Le résumé peut contenir des erreurs."
+          }
+        }
+      }
+    },
+    "Apple Intelligence" : {
+      "comment" : "Title of the group of Settings that holds the Apple Intelligence switch",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence"
+          }
+        }
+      }
+    },
+    "%@ %@ is in review." : {
+      "comment" : "Banner title: Apple started reviewing a version; the placeholders are an app's name and a version such as “1.4”",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ is in review."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ est en revue."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "%@ %@ is approved." : {
+      "comment" : "Banner title: Apple approved a version in its review; the placeholders are an app's name and a version",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ is approved."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ est approuvée."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "%@ %@ was rejected." : {
+      "comment" : "Banner title: Apple rejected a version in its review; the placeholders are an app's name and a version",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ was rejected."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ a été refusée."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "%@ %@ is live." : {
+      "comment" : "Banner title: a version is on the App Store; the placeholders are an app's name and a version",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ is live."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$@ est en ligne."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "The phased release of %@ is over: every user has it." : {
+      "comment" : "Banner title: the placeholder is a version such as “1.4”",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le déploiement progressif de la %@ est terminé : tous les utilisateurs l’ont."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Manual release: it waits for you to release it." : {
+      "comment" : "Banner body: an approved version that the developer releases by hand",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publication manuelle : elle attend que tu la publies."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Release scheduled for %@." : {
+      "comment" : "Banner body: the placeholder is a date such as “24 Nov”",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Publication programmée le %@."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "It goes out on the App Store." : {
+      "comment" : "Banner body: an approved version that is released on its own",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle part sur l’App Store."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Open the app’s page in Cumulus to see where it stands." : {
+      "comment" : "Banner body: an approved version whose way of release is not known",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre la page de l’app dans Cumulus pour voir où elle en est."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "The reason is in App Store Connect’s Resolution Center." : {
+      "comment" : "Banner body: where to read why a version was rejected",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le motif est dans le Centre de résolution d’App Store Connect."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "App Store" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "A version is in review" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une version est en revue"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Said once, when Apple starts reviewing it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dite une fois, quand Apple commence à la revoir."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "A version is approved" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une version est approuvée"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "A version is rejected" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une version est refusée"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "A version is live for everyone" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une version est en ligne pour tous"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "When it reaches the App Store, and when its phased release ends." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quand elle arrive sur l’App Store, et quand son déploiement progressif se termine."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Said once for each step of a version, when Cumulus sees it change: a rejection already in the past is never announced. These events are not sent to a webhook." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dite une fois pour chaque étape d’une version, quand Cumulus la voit changer : un refus passé n’est jamais annoncé. Ces événements ne partent pas vers un webhook."
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "App Store: %@ waiting for review" : {
+      "comment" : "Pill beside an app's name: its newest version waits for Apple's review. The placeholder is a version such as “1.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store : %@ en attente de revue"
+          }
+        }
+      }
+    },
+    "App Store: %@ in review" : {
+      "comment" : "Pill beside an app's name: its newest version is being reviewed by Apple. The placeholder is a version such as “1.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store : %@ en revue"
+          }
+        }
+      }
+    },
+    "App Store: %@ approved" : {
+      "comment" : "Pill beside an app's name: Apple approved its newest version. The placeholder is a version such as “1.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store : %@ approuvée"
+          }
+        }
+      }
+    },
+    "App Store: %@ rejected" : {
+      "comment" : "Pill beside an app's name: Apple rejected its newest version. The placeholder is a version such as “1.4”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store : %@ refusée"
+          }
+        }
+      }
+    },
+    "Xcode Cloud and TestFlight" : {
+      "comment" : "Small heading on an app's page, above the cycle, the workflows, TestFlight, the builds and the branches. Shown in capitals.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode Cloud et TestFlight"
           }
         }
       }

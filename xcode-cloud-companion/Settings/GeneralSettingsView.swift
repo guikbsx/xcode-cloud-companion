@@ -53,12 +53,12 @@ struct GeneralSettingsView: View {
                 }
             }
         } trailing: {
-            Section("Failed Builds") {
+            Section("Apple Intelligence") {
                 let model = FailureInsightFeature.ModelStatus.current
                 Toggle(isOn: $summarizesFailures) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Summarize failed builds with Apple Intelligence")
-                        Text(model.reason ?? String(localized: "Runs on this Mac: nothing about your builds leaves it. The summary may be wrong.", comment: "Caption of the Apple Intelligence setting in Settings"))
+                        Text("Summarize with Apple Intelligence (failed builds, reviews)")
+                        Text(model.reason ?? String(localized: "Runs on this Mac: nothing about your builds or reviews leaves it. The summary may be wrong.", comment: "Caption of the Apple Intelligence setting in Settings"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }

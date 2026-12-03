@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "type": "betaBuildUsages",
+      "dataPoints": [
+        {
+          "start": "2025-11-18",
+          "end": "2026-11-18",
+          "values": {
+            "crashCount": 0,
+            "feedbackCount": 0,
+            "installCount": 0,
+            "inviteCount": 2,
+            "sessionCount": 0
+          }
+        }
+      ]
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/builds/00000000-0000-4000-b000-000000000389/metrics/betaBuildUsages"
+  },
+  "meta": {
+    "paging": {
+      "limit": 50,
+      "total": 1
+    }
+  }
+}

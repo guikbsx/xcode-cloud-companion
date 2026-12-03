@@ -1,0 +1,21 @@
+{
+  "resultCount": 1,
+  "results": [
+    {
+      "wrapperType": "software",
+      "kind": "mac-software",
+      "trackId": 1000000002,
+      "trackName": "Cumulus",
+      "bundleId": "com.example.cumulus",
+      "version": "1.2.0",
+      "releaseDate": "2026-11-01T07:00:00Z",
+      "currentVersionReleaseDate": "2026-11-16T18:28:19Z",
+      "averageUserRating": 0,
+      "userRatingCount": 0,
+      "averageUserRatingForCurrentVersion": 0,
+      "userRatingCountForCurrentVersion": 0,
+      "primaryGenreName": "Developer Tools",
+      "minimumOsVersion": "26.0"
+    }
+  ]
+}

@@ -12,39 +12,75 @@ nonisolated struct TestFlightCardModel: Sendable, Equatable {
         let statusText: String
         /// “Expires in 6 days”, under 14 days.
         let expiry: String?
+        /// “41 installs · 186 sessions · 2 crashes · 3 feedback”, from what Apple counted; nil when it counted nothing.
+        let usage: String?
         let spoken: String
 
         var isExpired: Bool { status == .expired }
     }
 
+    /// A piece of tester feedback, the comment and where it came from.
+    struct FeedbackRow: Identifiable, Sendable, Equatable {
+        let id: String
+        let text: String
+        let meta: String
+        let isCrash: Bool
+        let spoken: String
+    }
+
+    static let visibleFeedback = 2
+
     static let visibleRows = 3
     /// A build is said to be expiring from this many days before.
     static let warningDays = 14
 
+    let headline: TestFlightUsageHeadline?
     let rows: [Row]
+    let feedback: [FeedbackRow]
+    var hasUsage: Bool { rows.contains { $0.usage != nil } }
 
-    static func make(builds: [TestFlightBuild], now: Date, locale: Locale = .autoupdatingCurrent) -> TestFlightCardModel {
+    static func make(
+        builds: [TestFlightBuild], usages: [String: TestFlightBuildUsage] = [:], feedback: [TestFlightFeedback] = [], now: Date,
+        locale: Locale = .autoupdatingCurrent
+    ) -> TestFlightCardModel {
         let newest = builds.sorted { ($0.uploadedDate ?? .distantPast) > ($1.uploadedDate ?? .distantPast) }.prefix(visibleRows)
-        return TestFlightCardModel(rows: newest.map { row(for: $0, now: now, locale: locale) })
+        let latestFeedback = feedback.sorted { $0.createdDate > $1.createdDate }.prefix(visibleFeedback)
+        return TestFlightCardModel(
+            headline: TestFlightUsageHeadline.make(builds: builds, usages: usages, now: now),
+            rows: newest.map { row(for: $0, usage: usages[$0.id], now: now, locale: locale) },
+            feedback: latestFeedback.map { feedbackRow($0, now: now, locale: locale) }
+        )
     }
 
-    private static func row(for build: TestFlightBuild, now: Date, locale: Locale) -> Row {
+    private static func feedbackRow(_ feedback: TestFlightFeedback, now: Date, locale: Locale) -> FeedbackRow {
+        let text = feedback.comment ?? TestFlightText.feedbackFallback(feedback.kind)
+        let meta = TestFlightText.feedbackMeta(feedback, now: now, locale: locale)
+        return FeedbackRow(
+            id: feedback.id, text: text, meta: meta, isCrash: feedback.kind == .crash,
+            spoken: UsageFormat.dotted([TestFlightText.feedbackKind(feedback.kind), text, meta], locale: locale)
+        )
+    }
+
+    private static func row(for build: TestFlightBuild, usage: TestFlightBuildUsage?, now: Date, locale: Locale) -> Row {
         let status = build.status(at: now)
         let statusText = TestFlightText.statusLine(of: build, now: now, locale: locale)
         let testers = TestFlightText.testers(build.testers(at: now))
         let expiry = build.daysLeft(at: now).flatMap { $0 <= warningDays ? TestFlightText.expiresIn(days: $0) : nil }
         return Row(
             id: build.id, label: build.label, testers: testers, status: status, statusText: statusText, expiry: expiry,
-            spoken: UsageFormat.dotted([build.label, testers, statusText, expiry].compactMap(\.self), locale: locale)
+            usage: usage.flatMap { TestFlightText.usageLine($0, locale: locale) },
+            spoken: UsageFormat.dotted(
+                [build.label, testers, statusText, expiry, usage.flatMap { TestFlightText.usageSpoken($0, locale: locale) }].compactMap(\.self), locale: locale
+            )
         )
     }
 
     /// The rows of its skeleton: three lines of typical length.
-    static let placeholder = TestFlightCardModel(rows: [
-        Row(id: "1", label: "1.4 (412)", testers: "Internal and external testers", status: .available, statusText: "Available", expiry: nil, spoken: ""),
-        Row(id: "2", label: "1.4 (409)", testers: "Internal and external testers", status: .available, statusText: "Available", expiry: "Expires in 6 days", spoken: ""),
-        Row(id: "3", label: "1.3 (388)", testers: nil, status: .expired, statusText: "Expired on 2 Oct", expiry: nil, spoken: ""),
-    ])
+    static let placeholder = TestFlightCardModel(headline: .placeholder, rows: [
+        Row(id: "1", label: "1.4 (412)", testers: "Internal and external testers", status: .available, statusText: "Available", expiry: nil, usage: "41 installs · 186 sessions · 2 crashes · 3 feedback", spoken: ""),
+        Row(id: "2", label: "1.4 (409)", testers: "Internal and external testers", status: .available, statusText: "Available", expiry: "Expires in 6 days", usage: "27 installs · 120 sessions · 1 crash · 1 feedback", spoken: ""),
+        Row(id: "3", label: "1.3 (388)", testers: nil, status: .expired, statusText: "Expired on 2 Oct", expiry: nil, usage: "52 installs · 310 sessions · 4 crashes · 6 feedback", spoken: ""),
+    ], feedback: [])
 }
 
 /// “From the commit to the testers”: the steps a build went through, with the times that are known and no others. Apple

@@ -94,6 +94,27 @@ nonisolated struct JSONAPIIncludedResource: Decodable, Sendable {
         let submittedDate: Date?
         let isInternalGroup: Bool?
         let platform: String?
+        // appStoreVersions, appStoreVersionPhasedReleases, reviewSubmissionItems, appEvents: the values the app has not met are read tolerantly
+        let versionString: String?
+        let appVersionState: String?
+        let releaseType: String?
+        let phasedReleaseState: String?
+        let state: String?
+        let referenceName: String?
+        let currentDayNumber: Tolerant<Int>?
+        let startDate: Tolerant<Date>?
+        let totalPauseDuration: Tolerant<Double>?
+        let createdDate: Tolerant<Date>?
+        let earliestReleaseDate: Tolerant<Date>?
+    }
+}
+
+/// A value that reads as nil instead of failing the whole document when Apple writes it in a shape the app has not seen.
+nonisolated struct Tolerant<Value: Decodable & Sendable>: Decodable, Sendable {
+    let value: Value?
+
+    init(from decoder: any Decoder) throws {
+        value = try? decoder.singleValueContainer().decode(Value.self)
     }
 }
 

@@ -1,0 +1,48 @@
+{
+  "data": [
+    {
+      "type": "customerReviews",
+      "id": "review-3",
+      "attributes": {
+        "rating": 5,
+        "title": "Does the job",
+        "body": "Simple and quick. Nothing to add.",
+        "reviewerNickname": "reviewer-a",
+        "createdDate": "2026-11-17T09:30:00-08:00",
+        "territory": "FRA"
+      }
+    },
+    {
+      "type": "customerReviews",
+      "id": "review-2",
+      "attributes": {
+        "rating": 2,
+        "title": "Crashes at launch",
+        "body": "Closes itself on open since the last update.",
+        "reviewerNickname": "reviewer-b",
+        "createdDate": "2026-11-12T18:05:00Z",
+        "territory": "USA"
+      }
+    },
+    {
+      "type": "customerReviews",
+      "id": "review-1",
+      "attributes": {
+        "rating": "four",
+        "title": null,
+        "body": 12,
+        "createdDate": "last week",
+        "territory": "FRA"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/customerReviews?sort=-createdDate&limit=50"
+  },
+  "meta": {
+    "paging": {
+      "limit": 50,
+      "total": 3
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "data": [
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000a1",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "1.6.0",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "appStoreState": "READY_FOR_SALE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "createdDate": "2026-10-17T04:15:39-07:00"
+      },
+      "relationships": {
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/00000000-0000-4000-a000-0000000000a1/appStoreVersionPhasedRelease"
+          }
+        },
+        "build": {
+          "data": {
+            "type": "builds",
+            "id": "00000000-0000-4000-b000-000000000414"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/00000000-0000-4000-a000-0000000000a1"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000a2",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "1.5.0",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "appStoreState": "READY_FOR_SALE",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "createdDate": "2026-09-02T07:32:30-07:00"
+      },
+      "relationships": {
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/00000000-0000-4000-a000-0000000000a2/appStoreVersionPhasedRelease"
+          }
+        },
+        "build": {
+          "data": {
+            "type": "builds",
+            "id": "00000000-0000-4000-b000-000000000389"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/00000000-0000-4000-a000-0000000000a2"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000a3",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "1.0",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "appStoreState": "READY_FOR_SALE",
+        "releaseType": "MANUAL",
+        "earliestReleaseDate": null,
+        "createdDate": "2026-03-27T08:52:39-07:00"
+      },
+      "relationships": {
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/00000000-0000-4000-a000-0000000000a3/appStoreVersionPhasedRelease"
+          }
+        },
+        "build": {
+          "data": {
+            "type": "builds",
+            "id": "00000000-0000-4000-b000-000000000149"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/00000000-0000-4000-a000-0000000000a3"
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "builds",
+      "id": "00000000-0000-4000-b000-000000000414",
+      "attributes": {
+        "version": "414",
+        "uploadedDate": "2026-10-26T05:34:00-07:00"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/00000000-0000-4000-b000-000000000414"
+      }
+    },
+    {
+      "type": "builds",
+      "id": "00000000-0000-4000-b000-000000000389",
+      "attributes": {
+        "version": "389",
+        "uploadedDate": "2026-10-08T04:04:45-07:00"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/00000000-0000-4000-b000-000000000389"
+      }
+    },
+    {
+      "type": "builds",
+      "id": "00000000-0000-4000-b000-000000000149",
+      "attributes": {
+        "version": "149",
+        "uploadedDate": "2026-06-07T03:30:27-07:00"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/00000000-0000-4000-b000-000000000149"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/appStoreVersions?limit=50"
+  },
+  "meta": {
+    "paging": {
+      "total": 3,
+      "limit": 50
+    }
+  }
+}

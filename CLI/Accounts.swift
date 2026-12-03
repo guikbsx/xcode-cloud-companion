@@ -129,6 +129,9 @@ nonisolated struct AccountPaths: Sendable, Equatable {
     var failureInsights: URL { support.appending(path: "FailureInsights") }
     var testFlight: URL { support.appending(path: "TestFlight.json") }
     var testFlightGroups: URL { support.appending(path: "TestFlightGroups.json") }
+    var appStore: URL { support.appending(path: "AppStore.json") }
+    var ratings: URL { support.appending(path: "Ratings.json") }
+    var reviewTopics: URL { support.appending(path: "ReviewTopics") }
     var appIcons: URL { caches.appending(path: "AppIcons") }
     var logs: URL { caches.appending(path: "Logs") }
 

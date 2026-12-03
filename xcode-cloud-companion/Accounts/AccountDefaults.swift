@@ -12,6 +12,8 @@ nonisolated enum AccountDefaults {
     static let reportedSlowdowns = "notifications.builds.reportedSlowdowns"
     /// What was said of each app's TestFlight builds (a build reaching external testers, a coming expiry), by Xcode Cloud product.
     static let testFlightAlertState = "notifications.testFlight.alertState"
+    /// What was said of each version of each app's App Store review (in review, approved, refused, live), by Xcode Cloud product.
+    static let appStoreAlertState = "notifications.appStore.alertState"
     /// The events sent to the account's webhook (the address itself is in the keychain, never here).
     static let webhookEvents = "webhook.events"
     /// What the account's webhook was already told of the plan in the cycle: kept apart from the banners, which have their own.
@@ -20,7 +22,7 @@ nonisolated enum AccountDefaults {
     static let localRepositories = "localRepositories"
 
     /// Every name an account has its own value for.
-    static let names = [planHours, resetAnchor, keyAccess, palette, usageAlertState, reportedStuckRunIDs, reportedSlowdowns, testFlightAlertState, webhookEvents, webhookUsageAlertState, localRepositories]
+    static let names = [planHours, resetAnchor, keyAccess, palette, usageAlertState, reportedStuckRunIDs, reportedSlowdowns, testFlightAlertState, appStoreAlertState, webhookEvents, webhookUsageAlertState, localRepositories]
 
     static func key(_ name: String, accountID: String) -> String {
         "account.\(accountID).\(name)"

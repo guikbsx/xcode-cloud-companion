@@ -595,7 +595,7 @@ struct TestFlightStoreTests {
         let store = store(transport: transport)
 
         await store.sync(snapshot: snapshot)
-        #expect(await transport.requests.count == 1, "the app with a shipping workflow and an App Store Connect app")
+        #expect(await transport.buildListings == 1, "the app with a shipping workflow and an App Store Connect app")
         #expect(await transport.requests.first?.queryValue("filter[app]") == "app-1")
         let reading = try #require(store.reading(for: "p1"))
         #expect(reading.builds.count == 3 && reading.appID == "app-1" && reading.readAt == now)
@@ -604,11 +604,11 @@ struct TestFlightStoreTests {
         await store.sync(snapshot: snapshot)
         clock.advance(by: 23 * 3600)
         await store.sync(snapshot: snapshot)
-        #expect(await transport.requests.count == 1, "a quiet app waits for its day")
+        #expect(await transport.buildListings == 1, "a quiet app waits for its day")
 
         clock.advance(by: 2 * 3600)
         await store.sync(snapshot: snapshot)
-        #expect(await transport.requests.count == 2)
+        #expect(await transport.buildListings == 2)
     }
 
     @Test func aBuildInMotionIsFollowedEveryQuarterHourAndItsChangeIsDatedBySightings() async throws {
@@ -628,11 +628,11 @@ struct TestFlightStoreTests {
         await store.sync(snapshot: snapshot)
         clock.advance(by: 10 * 60)
         await store.sync(snapshot: snapshot)
-        #expect(await transport.requests.count == 1, "ten minutes is too soon")
+        #expect(await transport.buildListings == 1, "ten minutes is too soon")
 
         clock.advance(by: 6 * 60)
         await store.sync(snapshot: snapshot)
-        #expect(await transport.requests.count == 2)
+        #expect(await transport.buildListings == 2)
         let seen = try #require(store.lookup(buildID: "b1"))
         #expect(seen.build.processing == .valid)
         #expect(seen.observation?.processedSeenAt == clock.now && seen.observation?.internalAvailableSeenAt == clock.now)
@@ -686,20 +686,20 @@ struct TestFlightStoreTests {
 
         clock.advance(by: 16 * 60)
         await store.sync(snapshot: snapshot)
-        #expect(await transport.requests.count == 2 && store.reading(for: "p1")?.builds.count == 3)
+        #expect(await transport.buildListings == 2 && store.reading(for: "p1")?.builds.count == 3)
     }
 
     @Test func whatWasReadStaysOnDiskAndIsNotAskedAgainAfterARestart() async {
         let transport = answering()
         let first = store(transport: transport)
         await first.sync(snapshot: snapshot)
-        #expect(await transport.requests.count == 1)
+        #expect(await transport.buildListings == 1)
 
         let restarted = store(transport: transport)
         await restarted.loadCache()
         #expect(restarted.reading(for: "p1")?.builds.count == 3)
         await restarted.sync(snapshot: snapshot)
-        #expect(await transport.requests.count == 1)
+        #expect(await transport.buildListings == 1)
 
         await restarted.reset()
         #expect(restarted.reading(for: "p1") == nil)
@@ -752,5 +752,12 @@ struct TestFlightAddressTests {
 
         #expect(navigation.open(url))
         #expect(navigation.sidebarSelection == .product("p1"))
+    }
+}
+
+extension MockTransport {
+    /// The requests for an app's list of builds: the usage and feedback reads that follow each of them are counted by their own tests.
+    var buildListings: Int {
+        get async { requests.filter { $0.url?.path == "/v1/builds" }.count }
     }
 }

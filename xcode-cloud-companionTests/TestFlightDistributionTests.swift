@@ -191,18 +191,18 @@ struct DistributionPlanTests {
         #expect(TestFlightDistributionPlan.make(groups: all, members: members, selected: members).isEmpty)
     }
 
-    @Test func aGroupThatGetsEveryBuildIsNeverAskedToLeaveOrJoin() throws {
+    @Test func aGroupThatGetsEveryBuildIsOnlyLockedWhenAppleListsItForTheBuild() throws {
         let all = try groups()
 
         let uncheck = TestFlightDistributionPlan.make(groups: all, members: [internalAll], selected: [])
-        #expect(uncheck.isEmpty, "it can't be unchecked")
+        #expect(uncheck.isEmpty, "it has the build, so it can't be unchecked")
         let notMember = TestFlightDistributionPlan.make(groups: all, members: [], selected: [internalAll])
-        #expect(notMember.isEmpty, "Apple does not list it for the build, yet it has it")
+        #expect(notMember.toAdd.map(\.name) == ["Internal"], "Xcode Cloud builds do not enter it by themselves: it can be given the build")
     }
 
-    @Test func theGroupsOfABuildAreThoseAppleListsAndTheOnesThatGetEveryBuild() throws {
+    @Test func theGroupsOfABuildAreOnlyThoseAppleListsForIt() throws {
         let all = try groups()
-        let listed = build(member: [external])
+        let listed = build(member: [external, internalAll])
         let byName = TestFlightBuild(
             id: "b", buildNumber: "1", marketingVersion: nil, platform: nil, uploadedDate: nil, expirationDate: nil, isMarkedExpired: false,
             processing: .valid, internalState: .testing, externalState: .testing, review: nil, reviewSubmittedDate: nil,
@@ -210,7 +210,8 @@ struct DistributionPlanTests {
         )
 
         #expect(TestFlightDistributionPlan.members(of: listed, in: all) == [internalAll, external])
-        #expect(TestFlightDistributionPlan.members(of: byName, in: all) == [internalAll, friends], "an old reading names its groups; a group that no longer exists is dropped")
+        #expect(TestFlightDistributionPlan.members(of: byName, in: all) == [friends], "an old reading names its groups; a group that no longer exists is dropped")
+        #expect(TestFlightDistributionPlan.members(of: build(member: [external]), in: all) == [external], "a group meant to get every build is not assumed to have it")
     }
 
     @Test func theFootSaysWhatWillChange() throws {
@@ -266,23 +267,25 @@ struct DistributionCardModelTests {
 
         #expect(card.mode == .open && card.isEditable && card.label == "1.4 (412)")
         #expect(card.internalRows.map(\.name) == ["Internal", "QA"] && card.externalRows.map(\.name) == ["External testers", "Friends"])
-        #expect(card.rows.map(\.isMember) == [true, false, true, false])
+        #expect(card.rows.map(\.isMember) == [false, false, true, false])
         let all = try #require(card.internalRows.first)
-        #expect(all.receivesEveryBuild && all.note == "Receives every build")
+        #expect(all.receivesEveryBuild && !all.isLocked && all.note == "Usually receives every build", "Apple does not list the build for it: it can be checked")
+        let locked = try #require(model(build(internalState: .testing, member: [internalAll])).internalRows.first)
+        #expect(locked.isLocked && locked.note == "Receives every build")
         #expect(card.externalRows.allSatisfy { $0.note == "Apple beta review first" })
         #expect(card.internalRows[1].note == nil)
     }
 
     @Test func eachMemberGroupSaysWhatAppleSaysOfItNotWhatWasAskedFor() throws {
         let waiting = try model(build(internalState: .testing, external: .waitingForReview, review: .waiting, member: [external]))
-        #expect(waiting.rows.map { $0.badge?.tone } == [.available, nil, .awaitingReview, nil])
+        #expect(waiting.rows.map { $0.badge?.tone } == [nil, nil, .awaitingReview, nil])
         #expect(waiting.rows.first { $0.id == external }?.badge?.text == "Awaiting review")
 
         let reviewing = try model(build(internalState: .testing, external: .inReview, review: .inReview, member: [external]))
         #expect(reviewing.rows.first { $0.id == external }?.badge?.tone == .inReview)
 
         let live = try model(build(internalState: .testing, external: .testing, review: .approved, member: [external, qa]))
-        #expect(live.rows.compactMap(\.badge?.tone) == [.available, .available, .available])
+        #expect(live.rows.compactMap(\.badge?.tone) == [.available, .available])
         #expect(live.rows.first { $0.id == friends }?.badge == nil, "a group the build is not in says nothing")
 
         let rejected = try model(build(internalState: .testing, external: .rejected, review: .rejected, member: [external]))

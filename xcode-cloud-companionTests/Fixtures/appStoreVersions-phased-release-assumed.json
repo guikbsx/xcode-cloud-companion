@@ -1,0 +1,96 @@
+{
+  "data": [
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000b1",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "2.1.0",
+        "appVersionState": "READY_FOR_DISTRIBUTION",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "createdDate": "2026-11-02T09:00:00-08:00"
+      },
+      "relationships": {
+        "appStoreVersionPhasedRelease": {
+          "data": { "type": "appStoreVersionPhasedReleases", "id": "00000000-0000-4000-d000-0000000000b1" }
+        },
+        "build": {
+          "data": { "type": "builds", "id": "00000000-0000-4000-b000-000000000501" }
+        }
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000b2",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "2.0.0",
+        "appVersionState": "PENDING_DEVELOPER_RELEASE",
+        "releaseType": "SCHEDULED",
+        "earliestReleaseDate": "2026-12-01T08:00:00Z",
+        "createdDate": "2026-10-01T09:00:00-07:00"
+      },
+      "relationships": {
+        "appStoreVersionPhasedRelease": { "data": null },
+        "build": { "data": null }
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000b3",
+      "attributes": {
+        "platform": "MAC_OS",
+        "versionString": "1.9.0",
+        "appVersionState": "A_STATE_APPLE_ADDED_LATER",
+        "releaseType": "A_RELEASE_TYPE_APPLE_ADDED_LATER",
+        "earliestReleaseDate": "not a date",
+        "createdDate": "2026-09-01T09:00:00Z"
+      },
+      "relationships": {
+        "appStoreVersionPhasedRelease": {
+          "data": { "type": "appStoreVersionPhasedReleases", "id": "00000000-0000-4000-d000-0000000000b3" }
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "appStoreVersionPhasedReleases",
+      "id": "00000000-0000-4000-d000-0000000000b1",
+      "attributes": {
+        "phasedReleaseState": "ACTIVE",
+        "startDate": "2026-11-10T08:00:00Z",
+        "currentDayNumber": 3,
+        "totalPauseDuration": 86400
+      }
+    },
+    {
+      "type": "appStoreVersionPhasedReleases",
+      "id": "00000000-0000-4000-d000-0000000000b3",
+      "attributes": {
+        "phasedReleaseState": "A_PHASE_APPLE_ADDED_LATER",
+        "startDate": 12345,
+        "currentDayNumber": "seven",
+        "totalPauseDuration": null
+      }
+    },
+    {
+      "type": "builds",
+      "id": "00000000-0000-4000-b000-000000000501",
+      "attributes": {
+        "version": "501",
+        "uploadedDate": "2026-11-02T08:30:00-08:00"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/appStoreVersions?limit=10"
+  },
+  "meta": {
+    "paging": {
+      "total": 3,
+      "limit": 10
+    }
+  }
+}

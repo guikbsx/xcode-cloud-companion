@@ -1,0 +1,109 @@
+{
+  "data": [
+    {
+      "type": "reviewSubmissionItems",
+      "id": "ITEM-2-VERSION",
+      "attributes": {
+        "state": "APPROVED"
+      },
+      "relationships": {
+        "appStoreVersion": {
+          "data": {
+            "type": "appStoreVersions",
+            "id": "00000000-0000-4000-a000-0000000000a2"
+          }
+        },
+        "appEvent": {
+          "data": null
+        },
+        "appCustomProductPageVersion": {
+          "data": null
+        },
+        "appStoreVersionExperiment": {
+          "data": null
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/reviewSubmissionItems/ITEM-2-VERSION"
+      }
+    },
+    {
+      "type": "reviewSubmissionItems",
+      "id": "ITEM-2-EVENT",
+      "attributes": {
+        "state": "APPROVED"
+      },
+      "relationships": {
+        "appStoreVersion": {
+          "data": null
+        },
+        "appEvent": {
+          "data": {
+            "type": "appEvents",
+            "id": "2000000001"
+          }
+        },
+        "appCustomProductPageVersion": {
+          "data": null
+        },
+        "appStoreVersionExperiment": {
+          "data": null
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/reviewSubmissionItems/ITEM-2-EVENT"
+      }
+    },
+    {
+      "type": "reviewSubmissionItems",
+      "id": "ITEM-2-OTHER",
+      "attributes": {
+        "state": "APPROVED"
+      },
+      "relationships": {
+        "appStoreVersion": {
+          "data": null
+        },
+        "appEvent": {
+          "data": null
+        },
+        "appCustomProductPageVersion": {
+          "data": null
+        },
+        "appStoreVersionExperiment": {
+          "data": null
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/reviewSubmissionItems/ITEM-2-OTHER"
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "appEvents",
+      "id": "2000000001",
+      "attributes": {
+        "referenceName": "Défi de décembre",
+        "eventState": "PAST"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000a2",
+      "attributes": {
+        "versionString": "1.5.0",
+        "appVersionState": "READY_FOR_DISTRIBUTION"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/reviewSubmissions/00000000-0000-4000-c000-000000000002/items"
+  },
+  "meta": {
+    "paging": {
+      "total": 3,
+      "limit": 50
+    }
+  }
+}

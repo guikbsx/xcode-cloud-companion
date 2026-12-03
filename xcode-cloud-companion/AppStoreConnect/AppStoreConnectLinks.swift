@@ -36,6 +36,13 @@ nonisolated enum AppStoreConnectLinks {
         return teamPage(path, teamID: teamID) ?? URL(string: "https://appstoreconnect.apple.com/\(path)") ?? home
     }
 
+    /// An app's distribution page, where its versions, their review and their release are managed; without an app ID, App Store Connect's home.
+    static func distribution(appID: String?, teamID: String?) -> URL {
+        guard let appID, isIdentifier(appID) else { return home }
+        let path = "apps/\(appID)/distribution"
+        return teamPage(path, teamID: teamID) ?? URL(string: "https://appstoreconnect.apple.com/\(path)") ?? home
+    }
+
     private static func teamPage(_ path: String, teamID: String?) -> URL? {
         guard let teamID = teamID?.trimmingCharacters(in: .whitespacesAndNewlines), isIdentifier(teamID) else { return nil }
         return URL(string: "https://appstoreconnect.apple.com/teams/\(teamID.lowercased())/\(path)")

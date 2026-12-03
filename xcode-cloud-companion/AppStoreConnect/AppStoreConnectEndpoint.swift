@@ -121,6 +121,54 @@ nonisolated enum AppStoreConnectEndpoint {
         ])
     }
 
+    /// The versions of an app on the App Store, newest first, with the build and the phased release of each: one request. The
+    /// phased release comes only with `include`, and nothing marks it on a version that has none.
+    static func appStoreVersions(appID: String) -> URL {
+        url(path: "/v1/apps/\(appID)/appStoreVersions", query: [
+            "include": "appStoreVersionPhasedRelease,build",
+            "fields[appStoreVersions]": "platform,versionString,appVersionState,releaseType,earliestReleaseDate,createdDate,appStoreVersionPhasedRelease,build",
+            "fields[appStoreVersionPhasedReleases]": "phasedReleaseState,startDate,currentDayNumber,totalPauseDuration",
+            "fields[builds]": "version,uploadedDate",
+            "limit": "10",
+        ])
+    }
+
+    /// The recent submissions of an app to the App Review, with the state of each item. What an item is needs `reviewSubmissionItems`.
+    static func reviewSubmissions(appID: String) -> URL {
+        url(path: "/v1/reviewSubmissions", query: [
+            "filter[app]": appID,
+            "include": "items",
+            "fields[reviewSubmissions]": "platform,state,submittedDate,items,appStoreVersionForReview",
+            "fields[reviewSubmissionItems]": "state",
+            "limit": "20",
+        ])
+    }
+
+    /// The newest written reviews of an app. One page: a review that is already known ends the reading.
+    static func customerReviews(appID: String) -> URL {
+        url(path: "/v1/apps/\(appID)/customerReviews", query: [
+            "sort": "-createdDate",
+            "limit": "50",
+            "fields[customerReviews]": "rating,title,body,reviewerNickname,createdDate,territory",
+        ])
+    }
+
+    /// The summary Apple writes of the reviews of an app on one platform (`IOS`, `MAC_OS`). Never seen on a real account.
+    static func customerReviewSummarizations(appID: String, platform: String) -> URL {
+        url(path: "/v1/apps/\(appID)/customerReviewSummarizations", query: ["filter[platform]": platform])
+    }
+
+    /// The items of one submission, each with the relation that says what it is. `fields[reviewSubmissionItems]` is left out:
+    /// Apple refuses the relation of a custom product page there (400, 18/11/2026).
+    static func reviewSubmissionItems(submissionID: String) -> URL {
+        url(path: "/v1/reviewSubmissions/\(submissionID)/items", query: [
+            "include": "appStoreVersion,appEvent,appCustomProductPageVersion,appStoreVersionExperiment",
+            "fields[appStoreVersions]": "versionString",
+            "fields[appEvents]": "referenceName",
+            "limit": "50",
+        ])
+    }
+
     /// One TestFlight build as `testFlightBuilds` reads it, to see what a distribution did.
     static func testFlightBuild(id: String) -> URL {
         url(path: "/v1/builds/\(id)", query: [
@@ -130,6 +178,24 @@ nonisolated enum AppStoreConnectEndpoint {
             "fields[preReleaseVersions]": "version,platform",
             "fields[betaAppReviewSubmissions]": "betaReviewState,submittedDate",
             "fields[betaGroups]": "name,isInternalGroup",
+        ])
+    }
+
+    /// What the testers did with a build: installs, sessions, crashes, feedback and invitations over a year. The answer is a document of
+    /// metrics, not JSON:API resources.
+    static func betaBuildUsages(buildID: String) -> URL {
+        url(path: "/v1/builds/\(buildID)/metrics/betaBuildUsages", query: [:])
+    }
+
+    /// The latest feedback of an app with a screenshot, newest first (`kind`) or with a crash. The build comes only with `include` and
+    /// `build` among the fields; `email` is never asked for.
+    static func betaFeedback(appID: String, kind: TestFlightFeedback.Kind) -> URL {
+        let resource = kind == .screenshot ? "betaFeedbackScreenshotSubmissions" : "betaFeedbackCrashSubmissions"
+        return url(path: "/v1/apps/\(appID)/\(resource)", query: [
+            "limit": "5",
+            "include": "build",
+            "fields[\(resource)]": "comment,createdDate,deviceModel,osVersion,build",
+            "fields[builds]": "version",
         ])
     }
 
@@ -273,7 +339,7 @@ nonisolated enum AppStoreConnectEndpoint {
         components.scheme = "https"
         components.host = host
         components.path = path
-        components.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) }
+        if !query.isEmpty { components.queryItems = query.map { URLQueryItem(name: $0.key, value: $0.value) } }
         guard let url = components.url else {
             preconditionFailure("Invalid App Store Connect URL for path \(path)")
         }

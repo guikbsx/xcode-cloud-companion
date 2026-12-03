@@ -35,6 +35,8 @@ final class AccountsModel {
     /// Called after each successful sync of an account, with its snapshot before and after.
     @ObservationIgnored var onSync: ((_ session: AccountSession, _ previous: BuildSnapshot, _ current: BuildSnapshot) -> Void)?
     /// Called after each read of an app's TestFlight builds, for the banners.
+    /// Called after each read of an app's App Store versions, for the banners.
+    @ObservationIgnored var onAppStoreRead: ((_ session: AccountSession, _ app: AppStoreApp, _ previous: AppStoreAppReading?, _ reading: AppStoreAppReading, _ isFirstReadInSession: Bool) -> Void)?
     @ObservationIgnored var onTestFlightRead: ((_ session: AccountSession, _ app: TestFlightApp, _ builds: [TestFlightBuild]) -> Void)?
     /// Called as soon as another account is on screen: what was selected in the window belonged to the one before.
     @ObservationIgnored var onSelectionChange: (() -> Void)?
@@ -182,11 +184,20 @@ final class AccountsModel {
             Task { await session.readIconColors(in: current) }
             Task { await session.usageStore.learn(from: current) }
             Task { await session.testFlight.sync(snapshot: current) }
+            Task { await session.appStore.sync(snapshot: current) }
+            Task {
+                await session.ratings.sync(snapshot: current)
+                await session.reviewTopics.sync(session.ratings.records)
+            }
             onSync?(session, previous, current)
         }
         session.testFlight.onRead = { [weak self, weak session] app, builds in
             guard let self, let session else { return }
             onTestFlightRead?(session, app, builds)
+        }
+        session.appStore.onRead = { [weak self, weak session] app, previous, reading, isFirst in
+            guard let self, let session else { return }
+            onAppStoreRead?(session, app, previous, reading, isFirst)
         }
     }
 

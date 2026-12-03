@@ -21,6 +21,7 @@ final class NotificationCoordinator {
     private var testFlightStates: [String: [String: TestFlightAlertState]] = [:]
     /// The apps (account and product) read at least once in this session: their first read only says where things stand.
     private var testFlightBaselines: Set<String> = []
+    private var appStoreStates: [String: [String: AppStoreAlertState]] = [:]
     private var authorizationRequest: Task<Bool, Never>?
     private var failureBannerTasks: [String: Task<Void, Never>] = [:]
 
@@ -137,6 +138,29 @@ final class NotificationCoordinator {
         rememberTestFlight(states, accountID: account.id)
         guard !rules.mutedProductIDs.contains(app.productID) else { return }
         var banners = (rules.testFlightAvailable ? alerts.available : []) + (rules.testFlightExpiry ? alerts.expiring : [])
+        for index in banners.indices {
+            banners[index].subtitle = account.name
+        }
+        await deliver(banners)
+    }
+
+    /// One read of an app's App Store versions. The first read of an app in a session says where things stand; what was said is
+    /// kept for each account, so a banner speaks once, restarts included. The settings and a muted app silence the banner, not
+    /// the memory. The webhook is not told: these steps are not among its events.
+    func appStoreDidRead(
+        account: NotificationAccount = NotificationAccount(), app: AppStoreApp, previous: AppStoreAppReading?, reading: AppStoreAppReading,
+        isFirstReadInSession: Bool
+    ) async {
+        let rules = preferences.builds
+        var states = appStoreState(of: account.id)
+        let alerts = AppStoreAlertPlanner.evaluate(
+            app: app, previous: previous, reading: reading, state: states[app.productID] ?? AppStoreAlertState(), isBaseline: isFirstReadInSession
+        )
+        states[app.productID] = alerts.state
+        rememberAppStore(states, accountID: account.id)
+        guard !rules.mutedProductIDs.contains(app.productID) else { return }
+        var banners = (rules.appStoreInReview ? alerts.inReview : []) + (rules.appStoreApproved ? alerts.approved : [])
+            + (rules.appStoreRejected ? alerts.rejected : []) + (rules.appStoreLive ? alerts.live : [])
         for index in banners.indices {
             banners[index].subtitle = account.name
         }
@@ -282,6 +306,22 @@ final class NotificationCoordinator {
         testFlightStates[accountID] = state
         if let data = try? JSONEncoder().encode(state) {
             defaults.set(data, forKey: AccountDefaults.key(AccountDefaults.testFlightAlertState, accountID: accountID))
+        }
+    }
+
+    private func appStoreState(of accountID: String) -> [String: AppStoreAlertState] {
+        if let known = appStoreStates[accountID] { return known }
+        let stored = defaults.data(forKey: AccountDefaults.key(AccountDefaults.appStoreAlertState, accountID: accountID))
+            .flatMap { try? JSONDecoder().decode([String: AppStoreAlertState].self, from: $0) } ?? [:]
+        appStoreStates[accountID] = stored
+        return stored
+    }
+
+    private func rememberAppStore(_ state: [String: AppStoreAlertState], accountID: String) {
+        guard state != appStoreStates[accountID] else { return }
+        appStoreStates[accountID] = state
+        if let data = try? JSONEncoder().encode(state) {
+            defaults.set(data, forKey: AccountDefaults.key(AccountDefaults.appStoreAlertState, accountID: accountID))
         }
     }
 

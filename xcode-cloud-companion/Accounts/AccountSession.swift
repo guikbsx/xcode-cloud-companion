@@ -19,6 +19,12 @@ final class AccountSession: Identifiable {
     /// The TestFlight groups of those apps, and what gives a build to them.
     let testFlightGroups: TestFlightGroupsStore
     let testFlightDistributor: TestFlightDistributor
+    /// The App Store versions, review submissions and phased releases of the account's apps, kept in the account's folder.
+    let appStore: AppStoreReviewStore
+    /// The average rating of each app, read every day and kept, with its latest reviews and Apple's summary of them.
+    let ratings: AppRatingsStore
+    /// What the reviews of each app talk about, grouped on this Mac, kept per app and language in the account's folder.
+    let reviewTopics: ReviewTopicsStore
     let paletteStore: AppPaletteStore
     /// Where this account's alerts are also sent: an address in the keychain, and the events it is sent.
     let webhook: WebhookSettingsModel
@@ -39,7 +45,7 @@ final class AccountSession: Identifiable {
     init(
         account: Account, paths: AccountPaths, settings: SettingsModel, buildStore: BuildStore, usageStore: UsageStore,
         extrasStore: BuildExtrasStore, iconCache: AppIconCache? = nil, defaults: UserDefaults = .standard,
-        failureInsights: FailureInsightStore? = nil, webhookAddresses: any WebhookAddressStore = InMemoryWebhookAddressStore(),
+        failureInsights: FailureInsightStore? = nil, reviewTopics: ReviewTopicsStore? = nil, ratingsFetcher: (any ITunesLookupFetching)? = nil, webhookAddresses: any WebhookAddressStore = InMemoryWebhookAddressStore(),
         modelStatus: @escaping () -> FailureInsightFeature.ModelStatus = { .current }
     ) {
         id = account.id
@@ -54,6 +60,10 @@ final class AccountSession: Identifiable {
             service: FailureInsightService(generator: UnavailableInsightGenerator())
         )
         self.failureInsights = insights
+        let topics = reviewTopics ?? ReviewTopicsStore(
+            cache: ReviewTopicsCache(directory: paths.reviewTopics), service: ReviewTopicsService(generator: UnavailableReviewTopicsGenerator())
+        )
+        self.reviewTopics = topics
         testFlight = TestFlightStore(
             cache: TestFlightCache(fileURL: paths.testFlight), client: { [buildStore] in await buildStore.detailClient() },
             budget: { [buildStore] in
@@ -72,6 +82,21 @@ final class AccountSession: Identifiable {
         testFlightDistributor = TestFlightDistributor(
             client: { [buildStore] in await buildStore.detailClient() }, reread: { [testFlight] in await testFlight.reread(buildID: $0) }
         )
+        appStore = AppStoreReviewStore(
+            cache: AppStoreCache(fileURL: paths.appStore), client: { [buildStore] in await buildStore.detailClient() },
+            budget: { [buildStore] in
+                await buildStore.updateRateLimit()
+                return buildStore.rateLimit
+            }
+        )
+        ratings = AppRatingsStore(
+            cache: RatingsCache(fileURL: paths.ratings), fetcher: ratingsFetcher, client: { [buildStore] in await buildStore.detailClient() },
+            budget: { [buildStore] in
+                await buildStore.updateRateLimit()
+                return buildStore.rateLimit
+            },
+            appStoreReading: { [appStore] appID in appStore.readings.values.first { $0.appID == appID } }, defaults: defaults
+        )
         self.defaults = defaults
         self.iconCache = iconCache
         paletteStore = .account(account.id)
@@ -84,11 +109,15 @@ final class AccountSession: Identifiable {
         insights.isOpen = { [defaults] in
             FailureInsightFeature.mode(model: modelStatus(), settingOn: FailureInsightFeature.isSettingOn(defaults)) == .open
         }
+        topics.isOpen = insights.isOpen
         usageStore.snapshot = { [weak buildStore] in buildStore?.snapshot }
         testFlightDistributor.isKeyWritable = { [weak settings] in settings?.keyAccess == .canLaunch }
-        settings.onReset = { [paths, usageStore, testFlight] in
+        settings.onReset = { [paths, usageStore, testFlight, appStore, ratings] in
             await insights.reset()
             await testFlight.reset()
+            await appStore.reset()
+            await ratings.reset()
+            await topics.reset()
             await groups.reset()
             await BuildExtrasCache(directory: paths.buildDetails).deleteAll()
             await WorkflowDetailsCache(directory: paths.workflowDetails).deleteAll()
@@ -116,6 +145,8 @@ final class AccountSession: Identifiable {
             failureInsights: FailureInsightStore(
                 buildStore: buildStore, extrasStore: extrasStore, cache: FailureInsightCache(directory: paths.failureInsights), service: FailureInsightService()
             ),
+            reviewTopics: ReviewTopicsStore(cache: ReviewTopicsCache(directory: paths.reviewTopics), service: ReviewTopicsService()),
+            ratingsFetcher: URLSessionITunesLookupFetcher(),
             webhookAddresses: KeychainWebhookAddressStore(account: account.id)
         )
     }

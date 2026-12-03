@@ -171,7 +171,7 @@ nonisolated struct CLIAppLink: Sendable {
                 suggestions: (result.names ?? []).map { "Known group: \($0)" } + ["Run 'cumulus testflight <build>' to list the groups."]
             )
         case IPCTestFlightReason.groupNotChoosable?:
-            return CLIFailure(code: .usage, message: "An internal group that receives every build by itself is neither given a build nor taken from.\(detail)")
+            return CLIFailure(code: .usage, message: "An internal group that receives every build by itself and already has this one cannot have it taken away.\(detail)")
         case IPCTestFlightReason.groupsUnreadable?:
             return CLIFailure(
                 code: .internal, message: "The groups of this app could not be read from App Store Connect.\(detail)",

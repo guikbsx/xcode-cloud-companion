@@ -80,7 +80,7 @@ struct TestFlightExpirationPresentationTests {
 
     @Test func theConfirmationNamesTheBuildTheTestersAndTheGroupsAndSaysItCannotBeUndone() throws {
         let all = try groups()
-        let target = build(review: .waiting, member: [external, qa])
+        let target = build(review: .waiting, member: [everyBuild, external, qa])
 
         let title = TestFlightExpiration.alertTitle(appName: "Brioche", label: target.label)
         let message = TestFlightExpiration.alertMessage(for: target, groups: all)
@@ -117,7 +117,7 @@ struct TestFlightExpirationPresentationTests {
         let found = PreviousBuild.find(before: current, among: [newer, current, expired, notTesting, processing, target, oldest], groups: all, now: now)
 
         #expect(found?.build.id == "b-408", "not the newer build, the expired one, the one in no test, or the one still processing")
-        #expect(found?.groupCount == 2, "the internal group that gets every build, and the external one")
+        #expect(found?.groupCount == 1, "only the external group Apple lists for it")
         #expect(TestFlightExpiration.previousDetail(groupCount: 3) == "Still in testing for 3 groups. This can’t be undone.")
         #expect(PreviousBuild.find(before: current, among: [newer, current, expired, notTesting], groups: all, now: now) == nil)
         #expect(PreviousBuild.find(before: build(id: "x", age: 1), among: [], groups: all, now: now) == nil)

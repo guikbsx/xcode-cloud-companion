@@ -1,0 +1,73 @@
+{
+  "data": [
+    {
+      "type": "betaFeedbackScreenshotSubmissions",
+      "id": "FEEDBACK-1",
+      "attributes": {
+        "appPlatform": "IOS",
+        "comment": "Le rappel du soir s'affiche deux fois.",
+        "createdDate": "2026-10-29T17:59:50.251Z",
+        "deviceFamily": "IPHONE",
+        "deviceModel": "iPhone15_2",
+        "osVersion": "27.0.1"
+      },
+      "relationships": {
+        "build": {
+          "data": {
+            "type": "builds",
+            "id": "00000000-0000-4000-b000-000000000414"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/betaFeedbackScreenshotSubmissions/FEEDBACK-1"
+      }
+    },
+    {
+      "type": "betaFeedbackScreenshotSubmissions",
+      "id": "FEEDBACK-2",
+      "attributes": {
+        "appPlatform": "IOS",
+        "comment": "Le bouton du widget ne fait rien.",
+        "createdDate": "2026-10-28T12:43:52.988Z",
+        "deviceFamily": "IPHONE",
+        "deviceModel": "iPhone18_1",
+        "osVersion": "27.2"
+      },
+      "relationships": {
+        "build": {
+          "data": {
+            "type": "builds",
+            "id": "00000000-0000-4000-b000-000000000414"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/betaFeedbackScreenshotSubmissions/FEEDBACK-2"
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "builds",
+      "id": "00000000-0000-4000-b000-000000000414",
+      "attributes": {
+        "version": "412"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/00000000-0000-4000-b000-000000000414"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/betaFeedbackScreenshotSubmissions?limit=2",
+    "next": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/betaFeedbackScreenshotSubmissions?cursor=AAA&limit=2"
+  },
+  "meta": {
+    "paging": {
+      "limit": 2,
+      "total": 46,
+      "nextCursor": "AAA"
+    }
+  }
+}

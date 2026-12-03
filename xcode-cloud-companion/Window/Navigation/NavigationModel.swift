@@ -45,6 +45,8 @@ final class NavigationModel {
     }
     /// Which parts of the build sheets are open, and the part another screen asked to see.
     let buildParts = BuildPartsState()
+    /// The block of an app's page that an address or a banner asked to see.
+    let appPage = AppPageState()
 
     /// Every build is in "All builds", whatever app or workflow was picked before.
     func showBuild(_ id: String, part: BuildPart? = nil) {
@@ -89,13 +91,53 @@ final class NavigationModel {
             selectedBuildID = nil
             daySlice = nil
         case .app(let productID): sidebarSelection = .product(productID)
+        case .appSection(let productID, let section):
+            sidebarSelection = .product(productID)
+            appPage.show(section, ofProduct: productID)
         }
         return true
     }
 }
 
+/// A block of an app's page that an address can bring into view: `#review` (who has the ball) or `#reviews` (what people say).
+nonisolated enum AppPageSection: String, Equatable, Sendable {
+    case review, reviews
+
+    /// The identifier of the block in the page's scrolling content.
+    var anchor: String {
+        switch self {
+        case .review: "appball.block"
+        case .reviews: ReviewsBlockModel.blockID
+        }
+    }
+}
+
+/// The block of an app's page that another screen asked to see, scrolled to once the page is on screen.
+@Observable
+final class AppPageState {
+    struct Request: Equatable {
+        let productID: String
+        let section: AppPageSection
+        let serial: Int
+    }
+
+    private(set) var request: Request?
+    private var serial = 0
+
+    func show(_ section: AppPageSection, ofProduct productID: String) {
+        serial += 1
+        request = Request(productID: productID, section: section, serial: serial)
+    }
+
+    /// The page has scrolled to the request: it is not asked again.
+    func finish(_ finished: DetailScrollTarget) {
+        if let request, request.serial == finished.serial { self.request = nil }
+    }
+}
+
 /// `cumulus://build/<buildRunID>`, `cumulus://overview`, which may name its account (`?account=<id>`),
-/// `cumulus://references`, `cumulus://builds` (the list of all builds) and `cumulus://app/<productID>` (one app's overview): read-only, no address ever launches or changes anything.
+/// `cumulus://references`, `cumulus://builds` (the list of all builds) and `cumulus://app/<productID>` (one app's overview, which
+/// may end in `#review` or `#reviews` to bring that block into view): read-only, no address ever launches or changes anything.
 nonisolated enum CumulusURL {
     static let scheme = "cumulus"
 
@@ -109,6 +151,8 @@ nonisolated enum CumulusURL {
         case builds
         /// One app's overview, by its Xcode Cloud product; the app finds the account that holds it.
         case app(String)
+        /// One app's overview, scrolled to a block.
+        case appSection(String, AppPageSection)
     }
 
     static let overview = URL(string: "\(scheme)://overview")
@@ -125,9 +169,9 @@ nonisolated enum CumulusURL {
         return URL(string: "\(scheme)://build/\(id)")
     }
 
-    static func app(productID: String) -> URL? {
+    static func app(productID: String, section: AppPageSection? = nil) -> URL? {
         guard isValid(id: productID) else { return nil }
-        return URL(string: "\(scheme)://app/\(productID)")
+        return URL(string: "\(scheme)://app/\(productID)" + (section.map { "#\($0.rawValue)" } ?? ""))
     }
 
     static func destination(of url: URL) -> Destination? {
@@ -146,7 +190,8 @@ nonisolated enum CumulusURL {
         }
         if url.host() == "app" {
             guard parts.count == 1, isValid(id: parts[0]) else { return nil }
-            return .app(parts[0])
+            guard let fragment = url.fragment(), !fragment.isEmpty else { return .app(parts[0]) }
+            return AppPageSection(rawValue: fragment).map { .appSection(parts[0], $0) } ?? .app(parts[0])
         }
         guard url.host() == "build" else { return nil }
         guard parts.count == 1, isValid(id: parts[0]) else { return nil }

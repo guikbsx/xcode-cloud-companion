@@ -150,10 +150,10 @@ nonisolated struct TestFlightBuild: Codable, Sendable, Equatable, Identifiable {
         return .unknown
     }
 
-    /// The groups of `groups` the build is in: those Apple lists for it, and the ones that get every build, which Apple does not
-    /// always list.
+    /// The groups of `groups` the build is in: only those Apple lists for it. A group that is meant to get every build is not
+    /// assumed to have it: Xcode Cloud builds do not enter it by themselves.
     func memberGroupIDs(in groups: [BetaGroup]) -> Set<String> {
-        var ids = Set(groups.filter(\.receivesEveryBuild).map(\.id))
+        var ids: Set<String> = []
         for known in self.groups {
             if let id = known.id {
                 ids.insert(id)
@@ -215,6 +215,11 @@ nonisolated struct TestFlightReading: Codable, Sendable, Equatable {
     var builds: [TestFlightBuild]
     var readAt: Date
     var observations: [String: TestFlightObservation] = [:]
+    /// What each build's usage said at the last read, by build identifier; nil when never read (a file kept by an earlier version).
+    var usages: [String: TestFlightBuildUsage]? = nil
+    /// The latest tester feedback of the app, newest first, with the time it was read.
+    var feedback: [TestFlightFeedback]? = nil
+    var feedbackReadAt: Date? = nil
 
     /// The reading that follows `previous`: what changed between the two reads is dated by this one.
     static func following(_ previous: TestFlightReading?, appID: String, builds: [TestFlightBuild], at now: Date) -> TestFlightReading {
@@ -237,7 +242,12 @@ nonisolated struct TestFlightReading: Codable, Sendable, Equatable {
             }
             if seen != TestFlightObservation() { observations[build.id] = seen }
         }
-        return TestFlightReading(appID: appID, builds: builds, readAt: now, observations: observations)
+        var next = TestFlightReading(appID: appID, builds: builds, readAt: now, observations: observations)
+        let ids = Set(builds.map(\.id))
+        next.usages = previous?.usages?.filter { ids.contains($0.key) }
+        next.feedback = previous?.feedback
+        next.feedbackReadAt = previous?.feedbackReadAt
+        return next
     }
 
     func build(id: String) -> TestFlightBuild? {
@@ -245,7 +255,97 @@ nonisolated struct TestFlightReading: Codable, Sendable, Equatable {
     }
 }
 
+// MARK: - Usage and feedback
+
+/// What the testers did with a build, as `betaBuildUsages` counts it over the window Apple answers for (a year). A count Apple left
+/// out is nil: it is not said, and it is not zero.
+nonisolated struct TestFlightBuildUsage: Codable, Sendable, Equatable {
+    var installs: Int?
+    var sessions: Int?
+    var crashes: Int?
+    var feedbacks: Int?
+    var invites: Int?
+    var readAt: Date
+
+    var isEmpty: Bool { installs == nil && sessions == nil && crashes == nil && feedbacks == nil && invites == nil }
+}
+
+/// A piece of feedback a tester sent from TestFlight. The tester's address, which Apple sends along, is never read, so it is never kept.
+nonisolated struct TestFlightFeedback: Codable, Sendable, Equatable, Identifiable {
+    enum Kind: String, Codable, Sendable {
+        case screenshot, crash
+    }
+
+    var id: String
+    var kind: Kind
+    var comment: String?
+    var createdDate: Date
+    /// Apple's identifier of the device, such as `iPhone18_1`.
+    var deviceModel: String?
+    var osVersion: String?
+    var buildID: String?
+    /// The build number of the build the feedback is about.
+    var buildNumber: String?
+}
+
 // MARK: - Decoding
+
+/// The answer of `betaBuildUsages`: a document of metrics, not JSON:API resources.
+nonisolated struct TestFlightUsageDocument: Decodable, Sendable {
+    let data: [Entry]?
+
+    struct Entry: Decodable, Sendable {
+        let dataPoints: [Point]?
+    }
+
+    struct Point: Decodable, Sendable {
+        let values: Values?
+    }
+
+    struct Values: Decodable, Sendable {
+        let installCount: Tolerant<Int>?
+        let sessionCount: Tolerant<Int>?
+        let crashCount: Tolerant<Int>?
+        let feedbackCount: Tolerant<Int>?
+        let inviteCount: Tolerant<Int>?
+    }
+
+    /// The counts of the first window; nil when Apple gave none.
+    func usage(at date: Date) -> TestFlightBuildUsage? {
+        guard let values = data?.first?.dataPoints?.first?.values else { return nil }
+        let usage = TestFlightBuildUsage(
+            installs: values.installCount?.value, sessions: values.sessionCount?.value, crashes: values.crashCount?.value,
+            feedbacks: values.feedbackCount?.value, invites: values.inviteCount?.value, readAt: date
+        )
+        return usage.isEmpty ? nil : usage
+    }
+}
+
+/// The fields asked for in a feedback: `email` is not one of them.
+nonisolated struct TestFlightFeedbackAttributes: Decodable, Sendable {
+    let comment: String?
+    let createdDate: Date?
+    let deviceModel: String?
+    let osVersion: String?
+}
+
+nonisolated extension JSONAPIDocument where Attributes == TestFlightFeedbackAttributes {
+    static let commentLimit = 500
+
+    /// The feedback with its build number, newest first. A feedback without a date is left out.
+    func feedback(kind: TestFlightFeedback.Kind) -> [TestFlightFeedback] {
+        data.compactMap { resource -> TestFlightFeedback? in
+            guard let attributes = resource.attributes, let created = attributes.createdDate else { return nil }
+            let buildIdentifier = resource.relationship("build")
+            return TestFlightFeedback(
+                id: resource.id, kind: kind, comment: attributes.comment?.nilIfBlank.map { String($0.prefix(Self.commentLimit)) }, createdDate: created,
+                deviceModel: attributes.deviceModel?.nilIfBlank, osVersion: attributes.osVersion?.nilIfBlank, buildID: buildIdentifier?.id,
+                buildNumber: includedResource(for: buildIdentifier)?.attributes?.version
+            )
+        }
+        .sorted { $0.createdDate > $1.createdDate }
+    }
+}
 
 nonisolated struct TestFlightBuildAttributes: Decodable, Sendable {
     let version: String?

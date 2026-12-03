@@ -12,6 +12,10 @@ final class TestFlightStore {
     /// Apple answered 403: the key cannot read TestFlight.
     private(set) var isForbidden = false
     /// Called with each read, once it is kept: the banners come from it.
+    /// Apple answered 403 to the usage of a build: that read is not asked again, nothing else changes.
+    private(set) var isUsageForbidden = false
+    /// Apple answered 403 to the feedback of an app.
+    private(set) var isFeedbackForbidden = false
     @ObservationIgnored var onRead: ((_ app: TestFlightApp, _ builds: [TestFlightBuild]) -> Void)?
 
     private let cache: TestFlightCache
@@ -111,6 +115,7 @@ final class TestFlightStore {
                 failures[app.productID] = nil
                 await cache.save(TestFlightFile(readings: readings))
                 onRead?(app, builds)
+                if await readExtras(app: app, client: client) { return }
             } catch .forbidden {
                 isForbidden = true
                 return
@@ -123,11 +128,66 @@ final class TestFlightStore {
         }
     }
 
+    /// The usage of the builds still in test and the latest feedback, right after the app's own read. A build that expired keeps its
+    /// last figures, never read again. A 403 holds back that read for the session. Returns true when the hour's budget said stop.
+    private func readExtras(app: TestFlightApp, client: AppStoreConnectClient) async -> Bool {
+        guard let builds = readings[app.productID]?.builds else { return false }
+        let moment = now()
+        var usages = readings[app.productID]?.usages ?? [:]
+        var stop = false
+        if !isUsageForbidden {
+            for build in builds where !build.isExpired(at: moment) {
+                do {
+                    if let usage = try await client.testFlightUsage(buildID: build.id, at: moment) { usages[build.id] = usage }
+                } catch .forbidden {
+                    isUsageForbidden = true
+                    break
+                } catch .rateLimited {
+                    failures[app.productID] = now()
+                    stop = true
+                    break
+                } catch {
+                    continue
+                }
+            }
+        }
+        var feedback: [TestFlightFeedback]?
+        if !isFeedbackForbidden, !stop {
+            do {
+                let screenshots = try await client.testFlightFeedback(appID: app.appID, kind: .screenshot)
+                let crashes = try await client.testFlightFeedback(appID: app.appID, kind: .crash)
+                feedback = (screenshots + crashes).sorted { $0.createdDate > $1.createdDate }
+            } catch .forbidden {
+                isFeedbackForbidden = true
+            } catch .rateLimited {
+                failures[app.productID] = now()
+                stop = true
+            } catch {
+                feedback = nil
+            }
+        }
+        guard var reading = readings[app.productID] else { return stop }
+        let ids = Set(reading.builds.map(\.id))
+        reading.usages = usages.filter { ids.contains($0.key) }
+        if let feedback {
+            reading.feedback = Array(feedback.prefix(Self.keptFeedback))
+            reading.feedbackReadAt = moment
+        }
+        readings[app.productID] = reading
+        await cache.save(TestFlightFile(readings: readings))
+        return stop
+    }
+
+    /// Feedback kept per app: the card shows two.
+    static let keptFeedback = 6
+
     /// The key was reset or the account removed: what was read goes, and the next key is asked again.
     func reset() async {
         readings = [:]
         failures = [:]
         isForbidden = false
+        isUsageForbidden = false
+        isFeedbackForbidden = false
         await cache.delete()
     }
 }

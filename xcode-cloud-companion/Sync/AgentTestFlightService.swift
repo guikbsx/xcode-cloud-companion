@@ -67,6 +67,11 @@ final class AgentTestFlightService {
             let add = try Self.groups(request.addGroupIDs, in: groups)
             let remove = try Self.groups(request.removeGroupIDs, in: groups)
             let members = build.memberGroupIDs(in: groups)
+            if let fixed = remove.first(where: { $0.receivesEveryBuild && members.contains($0.id) }) {
+                throw Refusal(result: IPCResult(
+                    reason: IPCTestFlightReason.groupNotChoosable, message: String(localized: "“\(fixed.name)” receives every build by itself."), written: false
+                ))
+            }
             let toAdd = add.filter { !members.contains($0.id) }
             let toRemove = remove.filter { members.contains($0.id) }
             let unchanged = (add.filter { members.contains($0.id) } + remove.filter { !members.contains($0.id) }).map(\.name)
@@ -186,11 +191,6 @@ final class AgentTestFlightService {
         for id in ids {
             guard let group = groups.first(where: { $0.id == id }) else {
                 throw Refusal(result: IPCResult(reason: IPCTestFlightReason.unknownGroup, written: false, names: groups.map(\.name)))
-            }
-            guard !group.receivesEveryBuild else {
-                throw Refusal(result: IPCResult(
-                    reason: IPCTestFlightReason.groupNotChoosable, message: String(localized: "“\(group.name)” receives every build by itself."), written: false
-                ))
             }
             found.append(group)
         }

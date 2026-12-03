@@ -212,7 +212,7 @@ struct TestFlightDistributionCard: View {
     }
 
     private func groupRow(_ row: TestFlightDistributionCardModel.Row, isEditable: Bool, isDimmed: Bool) -> some View {
-        let isChecked = row.receivesEveryBuild || (selection ?? members).contains(row.id)
+        let isChecked = row.isLocked || (selection ?? members).contains(row.id)
         return Toggle(isOn: Binding(
             get: { isChecked },
             set: { checked in
@@ -225,8 +225,8 @@ struct TestFlightDistributionCard: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(spacing: 6) {
-                        Text(row.name).foregroundStyle(row.receivesEveryBuild || isDimmed ? .secondary : .primary)
-                        if row.receivesEveryBuild {
+                        Text(row.name).foregroundStyle(row.isLocked || isDimmed ? .secondary : .primary)
+                        if row.isLocked {
                             Image(systemName: "lock").font(.caption2).foregroundStyle(.secondary).accessibilityHidden(true)
                         }
                     }
@@ -239,7 +239,7 @@ struct TestFlightDistributionCard: View {
             }
         }
         .toggleStyle(.checkbox)
-        .disabled(!isEditable || row.receivesEveryBuild)
+        .disabled(!isEditable || row.isLocked)
         .padding(.vertical, 3)
         .accessibilityElement(children: .combine)
     }

@@ -35,22 +35,72 @@ struct TestFlightCard: View {
     let content: Content
     let appName: String
     let swatch: AppSwatch
+    /// The app's TestFlight page in App Store Connect, where the feedback's screenshots are.
+    var connectURL: URL?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            header
-            switch content {
-            case .rows(let model):
-                rows(model)
-            case .loading:
-                rows(.placeholder)
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 4) {
+                header
+                switch content {
+                case .rows(let model):
+                    headline(model.headline)
+                    rows(model)
+                    if model.hasUsage {
+                        Text("Figures read from Apple, per build.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .padding(.top, 8)
+                    }
+                case .loading:
+                    VStack(alignment: .leading, spacing: 4) {
+                        headline(TestFlightCardModel.placeholder.headline)
+                        rows(.placeholder)
+                    }
                     .skeleton(true, label: "Reading TestFlight…")
-            case .forbidden:
-                forbidden
+                case .forbidden:
+                    forbidden
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cumulusGroup()
+            if case .rows(let model) = content, !model.feedback.isEmpty {
+                feedback(model.feedback)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .cumulusGroup()
+    }
+
+    @ViewBuilder
+    private func headline(_ headline: TestFlightUsageHeadline?) -> some View {
+        if let headline {
+            Text(headline.text)
+                .font(.system(.title3, design: .rounded, weight: .semibold))
+                .foregroundStyle(headline.tone == .worse ? BuildStatus.errored.tint : Color.primary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.bottom, 6)
+        }
+    }
+
+    private func feedback(_ rows: [TestFlightCardModel.FeedbackRow]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Latest feedback")
+                .fontWeight(.semibold)
+                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                    if index > 0 { Divider() }
+                    FeedbackRowView(row: row)
+                }
+                if let connectURL {
+                    Divider()
+                    Link("Open in App Store Connect", destination: connectURL)
+                        .font(.callout)
+                        .padding(.vertical, 10)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .cumulusGroup()
+        }
     }
 
     private var header: some View {
@@ -106,19 +156,28 @@ private struct TestFlightRow: View {
     let row: TestFlightCardModel.Row
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .center, spacing: 12) {
-                label
-                testers
-                Spacer(minLength: 8)
-                chips
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
+        VStack(alignment: .leading, spacing: 5) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .center, spacing: 12) {
                     label
                     testers
+                    Spacer(minLength: 8)
+                    chips
                 }
-                chips
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        label
+                        testers
+                    }
+                    chips
+                }
+            }
+            if let usage = row.usage {
+                Text(usage)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .monospacedDigit()
+                    .lineLimit(2)
             }
         }
         .padding(.vertical, 9)
@@ -152,5 +211,42 @@ private struct TestFlightRow: View {
                 CapsuleTag(text: expiry, systemImage: "clock", tint: BuildStatus.errored.tint)
             }
         }
+    }
+}
+
+private struct FeedbackRowView: View {
+    let row: TestFlightCardModel.FeedbackRow
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            thumbnail
+            VStack(alignment: .leading, spacing: 6) {
+                Text(row.text)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(row.meta)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 12)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(row.spoken))
+    }
+
+    /// No screenshot is downloaded: a grey card where it would be, and a symbol for a crash.
+    private var thumbnail: some View {
+        RoundedRectangle(cornerRadius: 6)
+            .fill(.quaternary.opacity(0.5))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(.quaternary))
+            .overlay {
+                if row.isCrash {
+                    Image(systemName: "exclamationmark.triangle")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .frame(width: 40, height: 56)
     }
 }

@@ -98,7 +98,7 @@ nonisolated enum CLIHelp {
             ],
             example: "cumulus testflight give MyApp#42 --group QA --remove Friends",
             notes: [
-                "An external group gets the build after Apple’s beta review. A group that receives every build by itself cannot be named.",
+                "An external group gets the build after Apple’s beta review. A group that receives every build by itself can be named only while the build is not in it; a build is never taken from it.",
                 "An expiration cannot be undone. The key must be set to “Read + Build” in Cumulus › Settings › Accounts, and Apple needs an Admin or App Manager key.",
                 "Cumulus allows ten such changes by agents an hour per account. Nothing is sent twice: after an unclear answer, read the build again.",
             ]

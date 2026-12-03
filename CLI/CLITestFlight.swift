@@ -267,10 +267,11 @@ nonisolated extension CLIQueryRunner {
         for name in command.remove {
             remove.append(try CLITestFlightGroups.resolve(name, in: groups))
         }
-        if let fixed = (add + remove).first(where: \.receivesEveryBuild) {
+        let members = found.knowledge.build.map { $0.memberGroupIDs(in: groups) } ?? []
+        if let fixed = remove.first(where: { $0.receivesEveryBuild && members.contains($0.id) }) {
             throw CLIFailure(
-                code: .usage, message: "'\(fixed.name)' receives every build by itself: a build is neither given to it nor taken from it.",
-                suggestions: groups.filter { !$0.receivesEveryBuild }.map(CLITestFlightGroups.known)
+                code: .usage, message: "'\(fixed.name)' receives every build by itself and has this one: a build is not taken from it.",
+                suggestions: groups.filter { !($0.receivesEveryBuild && members.contains($0.id)) }.map(CLITestFlightGroups.known)
             )
         }
         guard Set((add + remove).map(\.id)).count == add.count + remove.count else {

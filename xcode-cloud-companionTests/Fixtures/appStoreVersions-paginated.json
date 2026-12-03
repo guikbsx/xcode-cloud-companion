@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000a1",
+      "attributes": {
+        "versionString": "1.6.0"
+      }
+    },
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000a2",
+      "attributes": {
+        "versionString": "1.5.0"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/appStoreVersions?limit=2",
+    "next": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/appStoreVersions?cursor=Ag&limit=2"
+  },
+  "meta": {
+    "paging": {
+      "total": 7,
+      "limit": 2,
+      "nextCursor": "Ag"
+    }
+  }
+}

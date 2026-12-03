@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "type": "appStoreVersions",
+      "id": "00000000-0000-4000-a000-0000000000a4",
+      "attributes": {
+        "platform": "IOS",
+        "versionString": "1.0",
+        "appVersionState": "PREPARE_FOR_SUBMISSION",
+        "appStoreState": "PREPARE_FOR_SUBMISSION",
+        "releaseType": "AFTER_APPROVAL",
+        "earliestReleaseDate": null,
+        "createdDate": "2026-09-18T02:00:00-07:00"
+      },
+      "relationships": {
+        "appStoreVersionPhasedRelease": {
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/00000000-0000-4000-a000-0000000000a4/appStoreVersionPhasedRelease"
+          }
+        },
+        "build": {
+          "data": null
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/appStoreVersions/00000000-0000-4000-a000-0000000000a4"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/1000000001/appStoreVersions?limit=50"
+  },
+  "meta": {
+    "paging": {
+      "total": 1,
+      "limit": 50
+    }
+  }
+}

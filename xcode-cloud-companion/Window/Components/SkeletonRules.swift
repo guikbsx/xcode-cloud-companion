@@ -54,6 +54,24 @@ nonisolated enum SkeletonRules {
         isMeasuring || isFirstSync
     }
 
+    /// The “who has the ball” block of an app: its App Store state is being read for the first time and nothing is cached to show.
+    /// A reading that ends with nothing, or fails, leaves the title alone or the block's own message.
+    static func appBall(hasReading: Bool, isReading: Bool) -> Bool {
+        !hasReading && isReading
+    }
+
+    /// The reviews block of an app: the reviews are being read for the first time and none is known yet. A reading that ends with
+    /// nothing leaves the rating and its pills alone.
+    static func reviewsBlock(hasReviews: Bool, isReading: Bool) -> Bool {
+        !hasReviews && isReading
+    }
+
+    /// The topics of an app's reviews: the model is grouping them for the first time. A grouping that refreshes one already kept
+    /// never shows a skeleton, and one that ends with nothing leaves the latest reviews.
+    static func reviewTopics(hasRecord: Bool, isGenerating: Bool) -> Bool {
+        !hasRecord && isGenerating
+    }
+
     /// The cycle card at the top of the sidebar: the plan and its reset date are set, the first measure is under way.
     static func sidebarCycle(hasPlan: Bool, isMeasuring: Bool) -> Bool {
         hasPlan && isMeasuring

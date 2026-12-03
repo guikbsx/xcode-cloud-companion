@@ -297,6 +297,11 @@ struct MainWindowView: View {
                     loadEnded: model.testFlightRun.map { $0.id == testFlightEndedRunID } ?? false
                 ),
                 testFlightCard: testFlightCard(productID: id),
+                testFlightLink: AppStoreConnectLinks.testFlight(appID: buildStore.snapshot.products.first { $0.id == id }?.appID, teamID: settings.issuerID.isEmpty ? nil : settings.issuerID),
+                review: appReview(productID: id),
+                chooseCountry: { chooseCountry($0, productID: id) },
+                scrollTarget: navigation.appPage.request.flatMap { $0.productID == id ? DetailScrollTarget(id: $0.section.anchor, serial: $0.serial) : nil },
+                didScroll: { navigation.appPage.finish($0) },
                 openSettings: openSettings,
                 openWorkflow: { navigation.sidebarSelection = .workflow($0) },
                 openBuild: { navigation.selectedBuildID = $0 },
@@ -307,6 +312,8 @@ struct MainWindowView: View {
             )
             // The conditions that start a workflow come with its own sheet's read: cache first, a request an hour at most.
             .task(id: id) { await workflowStore.load(productID: id) }
+            // What the App Store reads kept on disk comes back for free; the reads themselves follow each sync's own pace.
+            .task(id: id) { await loadAppStoreCaches(productID: id) }
             .task(id: model.testFlightRun?.id) { await loadTestFlightBuild(of: model.testFlightRun) }
         } else {
             ContentUnavailableView("Select a build", systemImage: "cloud")
@@ -321,12 +328,32 @@ struct MainWindowView: View {
         )
     }
 
+    private func appReview(productID: String) -> AppPageReview {
+        guard let product = buildStore.snapshot.products.first(where: { $0.id == productID }) else { return .none }
+        return AppPageReview.make(product: product, session: session, teamID: settings.issuerID.isEmpty ? nil : settings.issuerID, now: Date())
+    }
+
+    private func loadAppStoreCaches(productID: String) async {
+        guard let appID = buildStore.snapshot.products.first(where: { $0.id == productID })?.appID else { return }
+        await session.testFlight.loadCache()
+        await session.appStore.loadCache()
+        await session.ratings.loadCache()
+        await session.reviewTopics.loadCached(appID: appID)
+    }
+
+    /// A rating is per country: the choice is kept, and the new country is read once.
+    private func chooseCountry(_ code: String, productID: String) {
+        guard let appID = buildStore.snapshot.products.first(where: { $0.id == productID })?.appID else { return }
+        session.ratings.setCountry(code, forAppID: appID)
+        Task { await session.ratings.refresh(appID: appID) }
+    }
+
     /// What the app's TestFlight card shows: its builds as the store read them, the first read as a skeleton, or why there is nothing to read.
     private func testFlightCard(productID: String) -> TestFlightCard.Content? {
         let store = session.testFlight
         if store.isForbidden { return .forbidden }
-        if let builds = store.reading(for: productID)?.builds, !builds.isEmpty {
-            return .rows(TestFlightCardModel.make(builds: builds, now: Date()))
+        if let reading = store.reading(for: productID), !reading.builds.isEmpty {
+            return .rows(TestFlightCardModel.make(builds: reading.builds, usages: reading.usages ?? [:], feedback: reading.feedback ?? [], now: Date()))
         }
         return SkeletonRules.testFlightBuilds(hasBuilds: false, isReading: store.isReading(productID)) ? .loading : nil
     }
