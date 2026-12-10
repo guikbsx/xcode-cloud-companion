@@ -6,7 +6,7 @@ Ce document oriente les sessions d'agents (Claude Code, Codex) qui travaillent s
 
 ## 1. Vue d'ensemble
 
-**Cumulus** (dépôt, target et équipe Linear : « Xcode Cloud Companion ») est une app macOS qui vit dans la barre des menus. Elle surveille la consommation Xcode Cloud d'un compte App Store Connect (heures de calcul utilisées par rapport au forfait) et liste les builds récents de chaque app.
+**Cumulus** (dépôt et target : « Xcode Cloud Companion ») est une app macOS qui vit dans la barre des menus. Elle surveille la consommation Xcode Cloud d'un compte App Store Connect (heures de calcul utilisées par rapport au forfait) et liste les builds récents de chaque app.
 
 | | |
 |---|---|
@@ -220,16 +220,16 @@ Les tests s'exécutent **dans l'app** (`TEST_HOST`) : `AppDelegate` ne démarre 
 
 ### Branches
 
-Le travail se fait sur une **branche de feature** au format `claude/<description>-<hash>` (ou `codex/…` pour Codex), créée **dans le dossier principal** du dépôt, pas dans un `git worktree`. **Ne jamais commiter directement sur `main`**, ne pas pousser la branche vers `origin` ni ouvrir de PR de soi-même : le travail reste **local** pendant tout le statut **In Review**, pour que l'utilisateur le teste sur sa machine.
+Le travail se fait sur une **branche de feature** au format `claude/<description>-<hash>` (ou `codex/…` pour Codex), créée **dans le dossier principal** du dépôt, pas dans un `git worktree`. **Ne jamais commiter directement sur `main`**, ne pas pousser la branche vers `origin` ni ouvrir de PR de soi-même : le travail reste **local** tant que l'issue est en `in-review`, pour que l'utilisateur le teste sur sa machine.
 
 Un ticket demandé en cours de session se développe **sur la branche en cours**, avec son propre commit. Ne changer de branche que si l'utilisateur le demande.
 
-Une fois l'utilisateur revenu avec sa validation (ticket → **Done**, cf. § Tickets) : squash-merge de la branche dans `main` en local, puis suppression de la branche.
+Une fois l'utilisateur revenu avec sa validation (cf. § Tickets) : squash-merge de la branche dans `main` en local, puis suppression de la branche.
 
 ```bash
 git checkout main
 git merge --squash claude/<branche>
-git commit -m "XCO-12: …"          # ou « projet: <nom du projet> », cf. § Style de commits
+git commit -m "suivi#12: …"        # ou « projet: <nom du projet> », cf. § Style de commits
 git branch -D claude/<branche>     # -D : après un squash, git ne voit pas la branche comme fusionnée
 ```
 
@@ -244,50 +244,52 @@ Les reformatages massifs faits par Xcode (imports, accolades) se laissent tels q
 
 Titres courts **en français, à l'indicatif, qui disent l'effet produit** plutôt que le fichier touché (« Le menu montre les heures consommées sur le cycle », « Un build échoué s'affiche en rouge dans le sous-menu de son app »). Préfixe :
 
-- **un ticket** : son identifiant, sans type ni parenthèses — `XCO-12: Le menu montre les heures consommées sur le cycle`. Plusieurs tickets dans un même commit : le préfixe une seule fois, puis les numéros séparés par des tirets — `XCO-3-4: …` (chaque numéro est cité, ce n'est pas un intervalle) ;
-- **un projet Linear entier, squash-mergé d'un coup** : `projet: <nom du projet>`. Le corps du commit liste alors les tickets, un par ligne (`XCO-12 Le menu montre les heures consommées sur le cycle`), puisque le squash efface les commits par ticket ;
+- **une issue** : `suivi#` et son numéro dans `suivi-prive`, sans type ni parenthèses — `suivi#12: Le menu montre les heures consommées sur le cycle`. Jamais `#12` seul : dans ce dépôt, GitHub le lierait à une PR sans rapport. Plusieurs issues : `suivi#3, suivi#4: …`. Les `XCO-xx` de l'historique restent tels quels ;
+- **un chantier entier, squash-mergé d'un coup** : `projet: <nom du projet>`. Le corps du commit liste alors les issues, une par ligne (`suivi#12 Le menu montre les heures consommées sur le cycle`), puisque le squash efface les commits par ticket ;
 - **aucun ticket** (retouche d'AGENTS.md, rapports) : le titre seul, sans préfixe.
 
 ### Granularité des commits
 
 Sur une branche qui traite plusieurs tickets, faire **un commit distinct par ticket** dès que son implémentation est cohérente (tests ciblés inclus). Ne pas accumuler les changements jusqu'à la fin du lot, et ne pas mélanger les fichiers de tickets indépendants dans un même commit. Si un fichier partagé est modifié par plusieurs tickets, séparer ses hunks dans l'index.
 
-### Tickets (Linear)
+### Tickets (issues du dépôt privé)
 
 <CRITICAL_INSTRUCTION>
 
-Le suivi se fait dans **Linear**, team **« Xcode Cloud Companion »**, préfixe **`XCO-`**. L'identifiant `XCO-xx` est attribué par Linear à la création : ne jamais le choisir ni le reporter dans le titre. Les outils Linear passent par le connecteur claude.ai (`save_issue`, `save_comment`, `get_issue`…, à charger via ToolSearch) ; essayer ces outils avant de conclure que Linear est inaccessible.
+**Ce dépôt est public, les tickets ne le sont jamais.** Le suivi se fait dans les issues du dépôt privé **`guikbsx/suivi-prive`**, label **`cumulus`**. Ne jamais créer d'issue ici, ni recopier le contenu d'un ticket dans un commit, une PR ou un fichier de ce dépôt.
 
-`Status` a 9 valeurs, dans cet ordre de maturité :
-- **Backlog** — idée brute ou en cours de rédaction, pas encore groomée.
-- **Ready** — groomé et sélectionné par l'utilisateur. ⚠️ **Réservé à l'utilisateur : un agent ne développe jamais un ticket en Ready**, sauf si l'utilisateur désigne explicitement son numéro.
-- **Ready for IA** — groomé **et** confié aux agents. ⚠️ Toujours **attendre le feu vert explicite de l'utilisateur** avant d'en attaquer un : ce statut signale l'éligibilité, pas l'autorisation de démarrer.
-- **In Progress** — en cours d'implémentation.
-- **Blocked** — développement entamé puis arrêté : critère ambigu, question à trancher, ou action de l'utilisateur nécessaire.
-- **In Review** — implémentation terminée, en attente de validation utilisateur.
-- **Done** — validé par l'utilisateur.
-- **Canceled** — abandonné (garder la trace, ne pas supprimer).
-- **Duplicate** — doublon d'un autre ticket.
+Commandes avec la CLI `gh`, compte `guikbsx` (`GH_TOKEN=$(gh auth token -u guikbsx)` si un autre compte est actif), toujours avec `-R guikbsx/suivi-prive`.
+
+Les `XCO-xx` qu'on trouve dans ce dépôt sont les anciens identifiants Linear (migré le 10/12/2026) : `gh issue list -R guikbsx/suivi-prive --state all --search '"Migré depuis Linear : XCO-51"'`. `XCO-51` n'est **pas** l'issue 51.
+
+Une issue **ouverte** porte au plus un label de statut :
+
+- aucun : backlog, idée brute ou pas encore groomée.
+- `needs-decision` : une question à l'utilisateur est écrite dans l'issue, avec options et recommandation.
+- `ready` : groomée. ⚠️ **Toujours attendre le feu vert explicite de l'utilisateur** : ce label signale l'éligibilité, pas l'autorisation de démarrer.
+- `in-progress` : en cours d'implémentation.
+- `blocked` : développement entamé puis arrêté (critère ambigu, question à trancher, action de l'utilisateur).
+- `in-review` : implémentation terminée, en attente de validation.
+
+**Fermée** : validée (`--reason completed`), abandonnée ou doublon (`--reason "not planned"`, label `abandonné` ou `duplicate`). On ne supprime pas une issue.
 
 **Avant toute modification de code non triviale** (feature, bug, refactor demandé) :
-1. Chercher si un ticket existe déjà dans la team XCO (`list_issues`, par titre ou mot-clé).
-2. Sinon, **créer le ticket avant de commencer** (`save_issue`, team « Xcode Cloud Companion ») : titre clair **préfixé d'un emoji pertinent** (« 📊 Calcul de l'usage par cycle », « 🐛 … »), description avec critères d'acceptation en checklist (`- [ ] #1 …`, **18 critères au plus** : au-delà, Linear transforme `#19`… en liens vers des PR sans rapport ; découper en tickets liés). Statut : **Backlog** si la demande est encore une idée, **Ready for IA** si elle est groomée et actionnable. Ne jamais poser **Ready** soi-même.
-3. Labels : le type (`Feature`, `Bug`, `Improvement`, `Chore`, `Research`) + les labels thématiques existants du workspace qui conviennent (`ui`, `ux`, `infra`, `tooling`, `notifications`, `security`…) ; en créer un si aucun ne convient. Un ticket parent qui regroupe un chantier porte `Epic`. Dépendances via `blockedBy` / `blocks`.
+1. Chercher si une issue existe déjà (`gh issue list -R guikbsx/suivi-prive --label cumulus --state all --search "…"`).
+2. Sinon, **la créer avant de commencer** : titre clair **préfixé d'un emoji pertinent** (« 📊 Calcul de l'usage par cycle », « 🐛 … »), critères d'acceptation en checklist (`- [ ] 1. …`, jamais `#1` : GitHub en ferait un lien).
+3. Labels : `cumulus`, le type (`feature`, `bug`, `improvement`, `chore`, `research`) et les labels thématiques qui conviennent (`ui`, `ux`, `infra`, `tooling`, `notifications`, `security`…). Un chantier a une issue parente et des sous-issues ; une dépendance s'écrit « Bloqué par #n ».
 
-**Au moment de commencer** (ticket désigné par l'utilisateur) : passer le ticket en **In Progress** tout de suite, avant la première ligne de code. L'utilisateur suit l'activité depuis Linear.
+**Au moment de commencer** (issue désignée par l'utilisateur) : poser `in-progress` tout de suite, avant la première ligne de code.
 
-**Pendant le travail** : consigner les découvertes, décisions et écarts de scope en **commentaires** sur le ticket (`save_comment`) au fil de l'eau, pas seulement à la fin. En cas de blocage, passer en **Blocked** et écrire pourquoi, plutôt que deviner et continuer.
+**Pendant le travail** : consigner découvertes, décisions et écarts en **commentaires** au fil de l'eau. En cas de blocage, passer en `blocked` et écrire pourquoi.
 
 **Une fois l'implémentation terminée** :
-- vérifier chaque critère d'acceptation un par un et cocher (`- [x]`) ceux satisfaits ; un critère devenu hors scope se documente, il ne se coche pas ;
-- ajouter une section « Réalisé » à la description, résumé durable de ce qui a été fait ;
-- passer en **In Review**, jamais directement en Done.
+- vérifier chaque critère un par un et cocher (`- [x]`) ceux satisfaits ; un critère hors périmètre se documente, il ne se coche pas ;
+- ajouter une section « Réalisé » à la description ;
+- poser `in-review`, sans fermer.
 
-**Points restants** : tout « à trancher » ou « reste à faire » relevé en cours de route devient un **ticket lié** (`relatedTo`), en Ready for IA s'il est actionnable, en Backlog s'il attend un arbitrage. Pas de liste de questions laissée dans la réponse finale.
+**Points restants** : tout « à trancher » ou « reste à faire » devient une **issue liée**, `ready` si elle est actionnable, sans label de statut si elle attend un arbitrage. Pas de liste de questions laissée dans la réponse finale.
 
-**Après validation de l'utilisateur** : relancer le build et les tests concernés. Passer en **Done** et squash-merger dans `main` **seulement après succès**. En cas d'échec, garder le ticket en In Review (ou repasser en In Progress), documenter le résultat et ne pas merger.
-
-⚠️ Toute mention d'un autre ticket en texte brut (`XCO-12`) devient un lien Linear : une faute de frappe crée un lien silencieusement faux. Vérifier le numéro avant de l'écrire.
+**Après validation de l'utilisateur** : relancer le build et les tests concernés. Fermer et squash-merger dans `main` **seulement après succès**.
 
 </CRITICAL_INSTRUCTION>
 
@@ -346,7 +348,7 @@ xcodebuild test -scheme Cumulus -project xcode-cloud-companion.xcodeproj \
 
 - **Langue** : français par défaut.
 - **Ton** : concis, factuel, sans enthousiasme de façade.
-- **Traçabilité** : tout raisonnement, décision d'implémentation ou évolution de scope va dans le ticket Linear (commentaire ou description), pas seulement dans la conversation.
+- **Traçabilité** : tout raisonnement, décision d'implémentation ou évolution de scope va dans l'issue (commentaire ou description), pas seulement dans la conversation.
 - **Faits durables** : quand une information stable se re-dérive à chaque session (architecture, points d'entrée, commandes), l'ajouter à ce fichier plutôt que dans la mémoire de l'agent. Une information périmée ici se corrige ici.
 
 ---
