@@ -19,6 +19,7 @@ struct SidebarView: View {
     var budgetHelp: String?
     /// Loaded app icons by product ID.
     var artwork: [String: AppArtwork] = [:]
+    var launch: ((SidebarContent.Workflow) -> Void)?
     /// Pauses or resumes a workflow; nil while the key is declared read-only, and the menu then offers nothing.
     var togglePause: ((SidebarContent.Workflow) -> Void)?
     /// Gives an app a colour, nil for its icon's; and opens the colour panel for any other colour.
@@ -172,6 +173,10 @@ struct SidebarView: View {
         ].compactMap(\.self).joined(separator: ", ")))
         .tag(SidebarSelection.workflow(workflow.id))
         .contextMenu {
+            if let launch {
+                Button("Launch a build…") { launch(workflow) }
+                Divider()
+            }
             Button(pins.isPinned(workflow.id) ? "Unpin" : "Pin") { pins.toggle(workflow.id) }
             if let togglePause, let isEnabled = workflow.isEnabled {
                 Divider()

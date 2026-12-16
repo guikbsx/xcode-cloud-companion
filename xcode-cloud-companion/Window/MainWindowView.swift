@@ -212,6 +212,10 @@ struct MainWindowView: View {
             },
             budgetHelp: buildStore.rateLimit.map { String(localized: "\($0.remaining) of \($0.limit) requests left this hour") },
             artwork: icons.artwork(in: buildStore.snapshot, by: \.id),
+            launch: canLaunch ? { row in
+                guard let workflow = workflowStore.workflow(id: row.id) ?? buildStore.snapshot.workflow(id: row.id) else { return }
+                launchTarget = makeLaunchTarget(for: workflow, productID: row.productID)
+            } : nil,
             togglePause: canLaunch ? { workflow in askToTogglePause(workflowID: workflow.id) } : nil,
             chooseColor: { [session] product, choice in session.chooseColor(choice, forApp: product.paletteKey) },
             pickOtherColor: { [session, colorPanel] product in
@@ -409,11 +413,14 @@ struct MainWindowView: View {
 
     private var launchTargetForToolbar: LaunchTarget? {
         guard canLaunch, let current = currentWorkflow else { return nil }
-        let preferred = current.run?.sourceBranchOrTag
-            ?? buildStore.snapshot.runs.first { $0.workflowID == current.workflow.id }?.sourceBranchOrTag
+        return makeLaunchTarget(for: current.workflow, productID: current.productID, preferredReference: current.run?.sourceBranchOrTag)
+    }
+
+    private func makeLaunchTarget(for workflow: CIWorkflow, productID: String, preferredReference: String? = nil) -> LaunchTarget {
+        let recentRuns = buildStore.snapshot.runs.filter { $0.workflowID == workflow.id }
         return LaunchTarget(
-            mode: .launch(current.workflow, preferredReference: preferred), productID: current.productID,
-            recentRuns: buildStore.snapshot.runs.filter { $0.workflowID == current.workflow.id }
+            mode: .launch(workflow, preferredReference: preferredReference ?? recentRuns.first?.sourceBranchOrTag),
+            productID: productID, recentRuns: recentRuns
         )
     }
 
