@@ -52,7 +52,7 @@ sha=$(shasum -a 256 "$zip" | awk '{ print $1 }')
 git -C "$root" tag -a "v$version" -m "Cumulus $version"
 git -C "$root" push origin "v$version"
 gh release create "v$version" "$zip" --repo "$repo" --verify-tag --title "Cumulus $version" \
-  --notes "Install with \`brew install --cask guikbsx/tap/cumulus\`, or download the archive below. Signed with Developer ID and notarized by Apple. macOS 26 or later."
+  --notes "Install with \`brew install --cask guikbsx/tap/cumulus\`, or download the archive below. Signed with Developer ID and notarized by Apple. macOS 14 or later (Apple Intelligence summaries and the glass interface need macOS 26)."
 
 cask=$tap/Casks/cumulus.rb
 sed -i '' -e "s/^  version \".*\"/  version \"$version\"/" -e "s/^  sha256 \".*\"/  sha256 \"$sha\"/" "$cask"
