@@ -35,7 +35,7 @@ enum AppBuildsMenu {
                 item.badge = NSMenuItemBadge(string: "…")
             }
             if let building = runs.first(where: { BuildStatus(run: $0) == .running }) {
-                item.subtitle = building.number.map { String(localized: "Building now · #\($0)") } ?? String(localized: "Building now")
+                item.setSubtitle(building.number.map { String(localized: "Building now · #\($0)") } ?? String(localized: "Building now"))
             }
             let submenu = NSMenu()
             submenu.autoenablesItems = false
@@ -56,7 +56,7 @@ enum AppBuildsMenu {
         let title = UsageFormat.dotted([number, run.workflowName].compactMap(\.self))
         let item = NSMenuItem.action(title) { open(run.id) }
         item.attributedTitle = BuildStatusDot.title(title, status: BuildStatus(run: run))
-        item.subtitle = subtitle(for: run, actions: actions, now: now)
+        item.setSubtitle(subtitle(for: run, actions: actions, now: now))
         item.toolTip = BuildStatus(run: run).label
         return item
     }

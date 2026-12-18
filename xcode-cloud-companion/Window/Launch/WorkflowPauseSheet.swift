@@ -31,7 +31,7 @@ struct WorkflowPauseSheet: View {
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button(target.enable ? String(localized: "Resume") : String(localized: "Pause")) { Task { await send() } }
                     .keyboardShortcut(.defaultAction)
-                    .buttonStyle(.glassProminent)
+                    .prominentActionButton()
                     .disabled(pauser.isSending)
             }
         }

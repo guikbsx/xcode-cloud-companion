@@ -59,7 +59,7 @@ struct LaunchSheet: View {
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button(confirmTitle) { Task { await send() } }
                     .keyboardShortcut(.defaultAction)
-                    .buttonStyle(.glassProminent)
+                    .prominentActionButton()
                     .disabled(!canSend)
             }
         }

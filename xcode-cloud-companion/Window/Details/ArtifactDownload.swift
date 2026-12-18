@@ -1,7 +1,7 @@
 import AppKit
 import Foundation
 import Observation
-import Synchronization
+import os
 
 /// The only addresses an artifact may be fetched from: https, on Apple's or iCloud's own domains.
 nonisolated enum ArtifactAddress {
@@ -50,7 +50,7 @@ nonisolated struct URLSessionArtifactFetcher: ArtifactFetching {
 
     private final class Delegate: NSObject, URLSessionTaskDelegate, Sendable {
         let progress: @Sendable (Double?) -> Void
-        let observation = Mutex<NSKeyValueObservation?>(nil)
+        let observation = OSAllocatedUnfairLock<NSKeyValueObservation?>(uncheckedState: nil)
 
         init(progress: @escaping @Sendable (Double?) -> Void) {
             self.progress = progress
@@ -58,7 +58,7 @@ nonisolated struct URLSessionArtifactFetcher: ArtifactFetching {
 
         func urlSession(_ session: URLSession, didCreateTask task: URLSessionTask) {
             let report = progress
-            observation.withLock {
+            observation.withLockUnchecked {
                 $0 = task.progress.observe(\.fractionCompleted) { progress, _ in
                     report(progress.totalUnitCount > 0 ? progress.fractionCompleted : nil)
                 }

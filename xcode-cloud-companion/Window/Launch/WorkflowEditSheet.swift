@@ -68,7 +68,7 @@ struct WorkflowEditSheet: View {
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button("Save") { Task { await save() } }
                     .keyboardShortcut(.defaultAction)
-                    .buttonStyle(.glassProminent)
+                    .prominentActionButton()
                     .disabled(!request.isWellFormed || editor.isSending)
             }
         }

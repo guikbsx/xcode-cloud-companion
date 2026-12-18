@@ -10,7 +10,7 @@ Ce document oriente les sessions d'agents (Claude Code, Codex) qui travaillent s
 
 | | |
 |---|---|
-| Plateforme | macOS 26.0+ (`MACOSX_DEPLOYMENT_TARGET = 26.0`, XCO-151 : aucune API propre à macOS 27 n'est utilisée ; descendre sous 26 demanderait une interface sans verre) |
+| Plateforme | macOS 14.0+ (`MACOSX_DEPLOYMENT_TARGET = 14.0`, suivi#235, POC du 18/12/2026 : build Debug et Release et 1 754 tests verts, mais **jamais lancé sur un vrai macOS 14 ou 15**). En dessous de 14, `@Observable` casse tous les stores. Les API plus récentes sont protégées par `#available` : Apple Intelligence (`FoundationModels`, macOS 26), `glassProminent` et `ToolbarSpacer` (26, repli `prominentActionButton()` et `FlexibleToolbarSpacer`), `Color.mix`, `symbolEffect(.rotate)` et les dates relatives des widgets (15, replis dans `OlderSystemFallbacks.swift`), `NSMenuItem.subtitle` (14.4, repli en infobulle) ; `Mutex` est remplacé par `OSAllocatedUnfairLock`, et les tests ont leur propre `Mutex` (`TestMutex.swift`). Sous macOS 14 et 15, l'interface n'a pas de verre et Apple Intelligence est absent. |
 | Langage | Swift, SwiftUI pour les vues, AppKit pour la structure du menu |
 | Target / scheme | target `xcode-cloud-companion`, scheme `Cumulus` (produit : `Cumulus.app`, module `XcodeCloudCompanion`, bundle ID `com.guik.xcode-cloud-companion`) |
 | Sandbox | Activé (garder la porte du Mac App Store ouverte) |

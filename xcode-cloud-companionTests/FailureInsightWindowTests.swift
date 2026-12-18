@@ -251,6 +251,7 @@ struct FailureInsightAccessTests {
         #expect(Set(reasons).count == 3)
     }
 
+    @available(macOS 26, *)
     @Test func theModelsAvailabilityIsTranslated() {
         #expect(FailureInsightFeature.ModelStatus(.available) == .available)
         #expect(FailureInsightFeature.ModelStatus(.unavailable(.deviceNotEligible)) == .deviceNotEligible)

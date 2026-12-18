@@ -1,6 +1,6 @@
 import Foundation
 import Security
-import Synchronization
+import os
 
 /// Where an account's webhook address is kept. It is a secret: a keychain item of its own, never a preference.
 nonisolated protocol WebhookAddressStore: Sendable {
@@ -68,10 +68,10 @@ nonisolated struct KeychainWebhookAddressStore: WebhookAddressStore {
 
 /// An address held in memory only: what an account has until it is given a keychain, so that nothing reaches the real one by accident.
 nonisolated final class InMemoryWebhookAddressStore: WebhookAddressStore {
-    private let stored: Mutex<String?>
+    private let stored: OSAllocatedUnfairLock<String?>
 
     init(_ address: String? = nil) {
-        stored = Mutex(address)
+        stored = OSAllocatedUnfairLock(initialState: address)
     }
 
     var current: String? {

@@ -258,8 +258,8 @@ struct OverviewNotesView: View {
         switch note.kind {
         case .broken: BuildStatus.failed.textTint
         case .plan, .stuck, .slowdown, .apple: BuildStatus.errored.textTint
-        case .testFlight: CumulusStyle.accent.mix(with: .primary, by: 0.15)
-        case .flakyTests: Color.purple.mix(with: .primary, by: 0.2)
+        case .testFlight: CumulusStyle.accent.mixed(with: .primary, by: 0.15)
+        case .flakyTests: Color.purple.mixed(with: .primary, by: 0.2)
         case .xcode: .secondary
         }
     }

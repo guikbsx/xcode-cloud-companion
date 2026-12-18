@@ -120,7 +120,7 @@ nonisolated struct BuildRingPainter: Sendable {
             }
             if let lap = capped(0, overflow, width: thin, center: center) {
                 let deeper = Gradient(colors: [
-                    runningTint.mix(with: .black, by: 0.45), runningTint.mix(with: .black, by: scheme == .dark ? 0.0 : 0.12),
+                    runningTint.mixed(with: .black, by: 0.45), runningTint.mixed(with: .black, by: scheme == .dark ? 0.0 : 0.12),
                 ])
                 strokeArc(&layer, lap, gradientShading(deeper, center: center), width: thin)
             }
@@ -196,7 +196,7 @@ nonisolated struct BuildRingPainter: Sendable {
 
     private func shading(_ tint: Color, center: CGPoint, scheme: ColorScheme) -> GraphicsContext.Shading {
         gradientShading(
-            Gradient(colors: [tint.mix(with: .black, by: scheme == .dark ? 0 : 0.14), tint.mix(with: .white, by: 0.45)]),
+            Gradient(colors: [tint.mixed(with: .black, by: scheme == .dark ? 0 : 0.14), tint.mixed(with: .white, by: 0.45)]),
             center: center
         )
     }
@@ -385,7 +385,7 @@ private struct BuildRingStack: View {
             .rotationEffect(.degrees(turn))
             .allowsHitTesting(false)
         } else if let head = headPosition(of: ring) {
-            headMark(tint: ring.state == .overrun ? BuildStatus.running.tint.mix(with: .black, by: 0.1) : BuildStatus.running.tint, at: head, radius: radius, thin: ring.state == .overrun)
+            headMark(tint: ring.state == .overrun ? BuildStatus.running.tint.mixed(with: .black, by: 0.1) : BuildStatus.running.tint, at: head, radius: radius, thin: ring.state == .overrun)
                 .frame(width: size, height: size)
         }
     }
@@ -413,7 +413,7 @@ private struct BuildRingStack: View {
                     .font(.system(size: width * 1.17, weight: .bold))
                     .foregroundStyle(.white)
                     .frame(width: width * 1.92, height: width * 1.92)
-                    .background(Color(nsColor: .systemGray).mix(with: .black, by: 0.3), in: .circle)
+                    .background(Color(nsColor: .systemGray).mixed(with: .black, by: 0.3), in: .circle)
                     .offset(x: radius * CGFloat(sin(angle)), y: -radius * CGFloat(cos(angle)))
             }
         }
@@ -460,7 +460,7 @@ private struct BuildRingStack: View {
     // MARK: Selection
 
     private var selection: some View {
-        let accent = colorScheme == .dark ? CumulusStyle.accent.mix(with: .white, by: 0.2) : CumulusStyle.accent
+        let accent = colorScheme == .dark ? CumulusStyle.accent.mixed(with: .white, by: 0.2) : CumulusStyle.accent
         let outer = BuildRingMetrics.radius(size: size, lineWidth: width, index: 0) + width / 2 + width * 0.67
         return Circle().strokeBorder(accent, lineWidth: 1.4).frame(width: outer * 2, height: outer * 2)
             .scaleEffect(BuildRingMetrics.selectedScale)

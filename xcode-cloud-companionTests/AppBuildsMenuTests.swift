@@ -45,6 +45,7 @@ struct AppBuildsMenuTests {
         #expect(titles.last?.hasSuffix("#3 · Release") == true)
     }
 
+    @available(macOS 14.4, *)
     @Test func aRunningBuildIsFlaggedOnItsApp() throws {
         let items = AppBuildsMenu.items(snapshot: snapshot, summary: nil, now: now) { _ in }
 

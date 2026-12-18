@@ -6,6 +6,7 @@ nonisolated protocol ReviewTopicsGenerating: Sendable {
     func generate(for input: ReviewTopicsInput, language: FailureInsightLanguage) async throws -> [ReviewTopicsValidator.Topic]
 }
 
+@available(macOS 26, *)
 @Generable
 nonisolated struct ModelReviewTopic {
     @Guide(description: "Short name of what these reviews talk about")
@@ -14,6 +15,7 @@ nonisolated struct ModelReviewTopic {
     var reviewIndexes: [Int]
 }
 
+@available(macOS 26, *)
 @Generable
 nonisolated struct ModelReviewTopics {
     @Guide(description: "At most six topics; each review is in at most one topic")
@@ -52,6 +54,7 @@ nonisolated enum ReviewTopicsPrompts {
 }
 
 /// The on-device model, with a fresh session for every request: nothing from one app leaks into the next.
+@available(macOS 26, *)
 nonisolated struct FoundationModelsReviewTopicsGenerator: ReviewTopicsGenerating {
     static let answerTokens = 700
 
@@ -83,8 +86,14 @@ actor ReviewTopicsService {
     private var isBusy = false
     private var waiting: [CheckedContinuation<Void, Never>] = []
 
-    init(generator: any ReviewTopicsGenerating = FoundationModelsReviewTopicsGenerator()) {
-        self.generator = generator
+    init(generator: (any ReviewTopicsGenerating)? = nil) {
+        if let generator {
+            self.generator = generator
+        } else if #available(macOS 26, *) {
+            self.generator = FoundationModelsReviewTopicsGenerator()
+        } else {
+            self.generator = UnavailableReviewTopicsGenerator()
+        }
     }
 
     /// Nil when nothing was asked (too few reviews with words) or when the model could not answer: nothing is kept then.

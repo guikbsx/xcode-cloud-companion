@@ -9,6 +9,7 @@ nonisolated enum FailureInsightFeature {
     enum ModelStatus: Equatable, Sendable {
         case available, deviceNotEligible, notEnabled, notReady
 
+        @available(macOS 26, *)
         init(_ availability: SystemLanguageModel.Availability) {
             switch availability {
             case .available: self = .available
@@ -19,7 +20,10 @@ nonisolated enum FailureInsightFeature {
             }
         }
 
-        static var current: ModelStatus { ModelStatus(SystemLanguageModel.default.availability) }
+        static var current: ModelStatus {
+            if #available(macOS 26, *) { return ModelStatus(SystemLanguageModel.default.availability) }
+            return .deviceNotEligible
+        }
 
         /// Why the toggle in Settings is grayed out; nil when the model is there.
         var reason: String? {
@@ -56,8 +60,13 @@ nonisolated extension FailureInsightLanguage {
     static var current: FailureInsightLanguage {
         FailureInsightLanguage(
             appLanguage: Bundle.main.preferredLocalizations.first,
-            modelWritesFrench: SystemLanguageModel.default.supportsLocale(FailureInsightLanguage.french.locale)
+            modelWritesFrench: Self.modelWritesFrench
         )
+    }
+
+    private static var modelWritesFrench: Bool {
+        if #available(macOS 26, *) { return SystemLanguageModel.default.supportsLocale(FailureInsightLanguage.french.locale) }
+        return false
     }
 
     var cacheKey: String {

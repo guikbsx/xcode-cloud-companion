@@ -226,7 +226,7 @@ struct LaunchButtonLabel: View {
             StatusDot(status: nil)
         }
         CycleCard(fractionUsed: 0.05, usedText: "1 h 13 min sur 25 h", resetText: "Réinit. le 7 nov.")
-        Button(action: {}) { LaunchButtonLabel() }.buttonStyle(.glassProminent)
+        Button(action: {}) { LaunchButtonLabel() }.prominentActionButton()
     }
     .padding(20)
     .frame(width: 240)

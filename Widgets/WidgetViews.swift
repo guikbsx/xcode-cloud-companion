@@ -142,8 +142,13 @@ struct BuildAge: View {
     }
 
     /// One unit only: “5 min”, “1 hr”, “2 days”.
-    static func text(for date: Date) -> Text {
-        Text(.currentDate, format: .reference(to: date, allowedFields: [.minute, .hour, .day], maxFieldCount: 1))
+    @ViewBuilder
+    static func text(for date: Date) -> some View {
+        if #available(macOS 15, *) {
+            Text(.currentDate, format: .reference(to: date, allowedFields: [.minute, .hour, .day], maxFieldCount: 1))
+        } else {
+            Text(date, style: .relative)
+        }
     }
 }
 

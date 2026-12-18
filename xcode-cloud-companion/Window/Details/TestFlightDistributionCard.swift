@@ -231,7 +231,7 @@ struct TestFlightDistributionCard: View {
                         }
                     }
                     if let note = row.note {
-                        Text(note).font(.caption).foregroundStyle(row.isInternal ? Color.secondary : Color.orange.mix(with: .primary, by: 0.35))
+                        Text(note).font(.caption).foregroundStyle(row.isInternal ? Color.secondary : Color.orange.mixed(with: .primary, by: 0.35))
                     }
                 }
                 Spacer(minLength: 8)
@@ -472,7 +472,7 @@ struct TestFlightDistributionSheet: View {
                 Button("Cancel", role: .cancel) { dismiss() }.keyboardShortcut(.cancelAction)
                 Button(model.confirmButton) { confirm(notes, addsGroups ? notify : nil, addsGroups && expiresPrevious ? previous?.build.id : nil) }
                     .keyboardShortcut(.defaultAction)
-                    .buttonStyle(.glassProminent)
+                    .prominentActionButton()
             }
         }
         .padding(24)

@@ -16,12 +16,14 @@ nonisolated protocol FailureInsightGenerating: Sendable {
     func generate(for input: FailureInsightInput, language: FailureInsightLanguage, attempt: FailureInsightAttempt) async throws -> RawFailureInsight
 }
 
+@available(macOS 26, *)
 @Generable
 nonisolated struct ModelHeadline {
     @Guide(description: "One sentence saying what broke")
     var headline: String
 }
 
+@available(macOS 26, *)
 @Generable
 nonisolated struct ModelGroup {
     @Guide(description: "Short title naming what the tests have in common")
@@ -30,6 +32,7 @@ nonisolated struct ModelGroup {
     var testIndexes: [Int]
 }
 
+@available(macOS 26, *)
 @Generable
 nonisolated struct ModelHeadlineAndGroups {
     @Guide(description: "One sentence saying what broke")
@@ -39,6 +42,7 @@ nonisolated struct ModelHeadlineAndGroups {
 }
 
 /// The on-device model, with a fresh session for every request: nothing from one build leaks into the next.
+@available(macOS 26, *)
 nonisolated struct FoundationModelsInsightGenerator: FailureInsightGenerating {
     static let headlineTokens = 200
     static let groupsTokens = 900
@@ -85,8 +89,14 @@ actor FailureInsightService {
     private var isBusy = false
     private var waiting: [CheckedContinuation<Void, Never>] = []
 
-    init(generator: any FailureInsightGenerating = FoundationModelsInsightGenerator()) {
-        self.generator = generator
+    init(generator: (any FailureInsightGenerating)? = nil) {
+        if let generator {
+            self.generator = generator
+        } else if #available(macOS 26, *) {
+            self.generator = FoundationModelsInsightGenerator()
+        } else {
+            self.generator = UnavailableInsightGenerator()
+        }
     }
 
     func insight(for input: FailureInsightInput, language: FailureInsightLanguage) async -> Outcome {

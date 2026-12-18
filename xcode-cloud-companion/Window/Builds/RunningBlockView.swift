@@ -29,7 +29,7 @@ struct RunningBlockView: View {
     @Environment(\.colorScheme) private var colorScheme
 
     private var accent: Color {
-        colorScheme == .dark ? CumulusStyle.accent.mix(with: .white, by: 0.2) : CumulusStyle.accent
+        colorScheme == .dark ? CumulusStyle.accent.mixed(with: .white, by: 0.2) : CumulusStyle.accent
     }
 
     var body: some View {

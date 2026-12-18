@@ -101,7 +101,7 @@ struct MainWindowView: View {
                 .navigationSplitViewColumnWidth(min: 200, ideal: 240, max: 320)
                 // Declared on the sidebar, the item sits in the part of the toolbar above it: it refreshes the whole account, not one column.
                 .toolbar {
-                    ToolbarSpacer(.flexible)
+                    FlexibleToolbarSpacer()
                     ToolbarItem {
                         RefreshButton(control: refreshControl, refresh: { Task { await buildStore.refreshNow() } })
                     }
@@ -143,7 +143,7 @@ struct MainWindowView: View {
             if let target = launchTargetForToolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button { launchTarget = target } label: { LaunchButtonLabel() }
-                        .buttonStyle(.glassProminent)
+                        .prominentActionButton()
                         .help("Launch this workflow")
                 }
             }

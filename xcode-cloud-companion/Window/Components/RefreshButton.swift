@@ -16,7 +16,7 @@ struct RefreshButton: View {
             refresh()
         } label: {
             Label(title, systemImage: BuildStatus.running.systemImage)
-                .symbolEffect(.rotate, options: .repeat(.periodic(delay: 0)), isActive: isBusy && !reduceMotion)
+                .rotatingWhile(isBusy && !reduceMotion)
                 // Without motion nothing would tell the two states apart: the system's spinner takes over.
                 .opacity(isBusy && reduceMotion ? 0 : 1)
                 .overlay {
