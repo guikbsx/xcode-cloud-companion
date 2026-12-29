@@ -14,6 +14,7 @@ extension RedactionReasons {
 private struct SkeletonModifier: ViewModifier {
     let isLoading: Bool
     let label: LocalizedStringKey
+    @Environment(WindowVisibility.self) private var visibility: WindowVisibility?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isDimmed = false
 
@@ -30,12 +31,13 @@ private struct SkeletonModifier: ViewModifier {
                         .accessibilityLabel(Text(label))
                 }
             }
-            .onChange(of: isLoading, initial: true) { _, loading in breathe(loading) }
-            .onChange(of: reduceMotion) { breathe(isLoading) }
+            .onChange(of: isLoading && !reduceMotion && visibility?.isVisible != false, initial: true) { _, active in
+                breathe(active)
+            }
     }
 
-    private func breathe(_ loading: Bool) {
-        if loading, !reduceMotion {
+    private func breathe(_ active: Bool) {
+        if active {
             withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { isDimmed = true }
         } else {
             withTransaction(Transaction(animation: nil)) { isDimmed = false }

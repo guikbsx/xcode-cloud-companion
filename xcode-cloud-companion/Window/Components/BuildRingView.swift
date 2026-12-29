@@ -273,6 +273,7 @@ private struct BuildRingStack: View {
     let showsBadge: Bool
 
     @Environment(\.redactionReasons) private var redaction
+    @Environment(WindowVisibility.self) private var visibility: WindowVisibility?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.backgroundProminence) private var prominence
@@ -300,7 +301,7 @@ private struct BuildRingStack: View {
     }
 
     private var motion: Motion {
-        guard movesFreely else { return Motion() }
+        guard movesFreely, visibility?.isVisible != false else { return Motion() }
         return Motion(
             head: rings.contains { $0.ring.head != nil || spins($0.ring) },
             queued: rings.contains { $0.ring.state == .queued },

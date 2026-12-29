@@ -85,6 +85,7 @@ struct RunningBuildHeaderView: View {
                 .accessibilityHidden(true)
             details
         }
+        .trackingWindowVisibility()
         .padding(.horizontal, 14)
         .padding(.vertical, 8)
         .frame(minWidth: usageMenuContentWidth, idealWidth: usageMenuContentWidth, maxWidth: .infinity, alignment: .leading)
