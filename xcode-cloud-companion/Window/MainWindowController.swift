@@ -47,7 +47,7 @@ final class MainWindowController: NSObject, NSWindowDelegate {
     }
 
     private func makeWindow() -> NSWindow {
-        let hosting = NSHostingController(rootView: MainWindowRoot(accounts: accounts, navigation: navigation, pins: pins, openSettings: openSettings, appleStatus: appleStatus))
+        let hosting = NSHostingController(rootView: MainWindowRoot(accounts: accounts, navigation: navigation, pins: pins, openSettings: openSettings, appleStatus: appleStatus).trackingWindowVisibility())
         // The size is the window's own. Left to itself, the hosting controller resizes the window to the least its
         // content can be, 591 × 190 points, and that tiny frame is then the one saved (seen on 12/10/2026).
         hosting.sizingOptions = []

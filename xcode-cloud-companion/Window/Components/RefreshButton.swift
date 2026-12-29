@@ -7,6 +7,7 @@ import SwiftUI
 struct RefreshButton: View {
     let control: RefreshControl
     let refresh: () -> Void
+    @Environment(WindowVisibility.self) private var visibility: WindowVisibility?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -16,11 +17,11 @@ struct RefreshButton: View {
             refresh()
         } label: {
             Label(title, systemImage: BuildStatus.running.systemImage)
-                .rotatingWhile(isBusy && !reduceMotion)
+                .rotatingWhile(isBusy && !reduceMotion && visibility?.isVisible != false)
                 // Without motion nothing would tell the two states apart: the system's spinner takes over.
                 .opacity(isBusy && reduceMotion ? 0 : 1)
                 .overlay {
-                    if isBusy, reduceMotion {
+                    if isBusy, reduceMotion, visibility?.isVisible != false {
                         ProgressView()
                             .controlSize(.small)
                     }

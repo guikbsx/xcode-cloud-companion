@@ -51,7 +51,7 @@ final class SettingsWindowController: NSObject, NSWindowDelegate {
         let hosting = NSHostingController(rootView: SettingsRootView(
             accounts: accounts, navigation: navigation, loginItem: loginItem,
             notificationPreferences: notificationPreferences, notifications: notifications, webhook: webhook, agents: agents
-        ))
+        ).trackingWindowVisibility())
         // The size is the window's own: a hosting controller that keeps reporting one would pin the window to it.
         hosting.sizingOptions = []
         let window = NSWindow(contentViewController: hosting)

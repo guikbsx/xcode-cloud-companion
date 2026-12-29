@@ -667,6 +667,7 @@ private struct OverviewMosaicRow: View {
 
 /// A running build breathes; a queued one is a ring. Still with “Reduce motion”.
 private struct LiveMark: View {
+    @Environment(WindowVisibility.self) private var visibility: WindowVisibility?
     let isQueued: Bool
     @State private var isDimmed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -681,8 +682,8 @@ private struct LiveMark: View {
             }
         }
         .opacity(isDimmed ? 0.35 : 1)
-        .onChange(of: reduceMotion, initial: true) { _, reduce in
-            if reduce || isQueued {
+        .onChange(of: !isQueued && !reduceMotion && visibility?.isVisible != false, initial: true) { _, active in
+            if !active {
                 withTransaction(Transaction(animation: nil)) { isDimmed = false }
             } else {
                 withAnimation(.easeInOut(duration: 1).repeatForever(autoreverses: true)) { isDimmed = true }
